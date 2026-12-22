@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teoría del Delito: La Acción — Curso Documental</title>
+<style>
+  :root {
+    --bg-outer: #FAFAF9;
+    --bg-container: #FFFFFF;
+    --bg-header: rgba(255, 255, 255, 0.94);
+    --text-main: #292524;
+    --text-muted: #57534E;
+    --heading-primary: #0f172a;
+    --heading-secondary: #1e3a8a;
+    --border-color: #E9E9E7;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --table-head: #F7F6F3;
+    --accent: #1e3a8a;
+    --accent-soft: #EFF6FF;
+
+    --box-def-bg: #F7F6F3;
+    --box-def-border: #37352F;
+    --box-caso-bg: #EFF6FF;
+    --box-caso-border: #BFDBFE;
+    --box-alerta-bg: #FEF2F2;
+    --box-alerta-border: #FECACA;
+    --box-clave-bg: #FFFBEB;
+    --box-clave-border: #FDE68A;
+    --box-ok-bg: #ECFDF5;
+    --box-ok-border: #A7F3D0;
+
+    --diag-bg: #F8FAFC;
+    --diag-border: #CBD5E1;
+    --diag-node-bg: #FFFFFF;
+    --diag-arrow: #475569;
+
+    --quiz-bg: #FAFAF9;
+    --quiz-opt-bg: #FFFFFF;
+    --quiz-opt-hover: #F1F5F9;
+    --quiz-ok-bg: #ECFDF5;
+    --quiz-ok-border: #10B981;
+    --quiz-ok-text: #065F46;
+    --quiz-err-bg: #FEF2F2;
+    --quiz-err-border: #EF4444;
+    --quiz-err-text: #991B1B;
+
+    --tag-bg: #F1F5F9;
+    --tag-text: #1e3a8a;
+    --drawer-bg: #FFFFFF;
+    --overlay-bg: rgba(15, 23, 42, 0.45);
+  }
+
+  body.dark-mode {
+    --bg-outer: #191919;
+    --bg-container: #202020;
+    --bg-header: rgba(25, 25, 25, 0.94);
+    --text-main: #E7E5E4;
+    --text-muted: #A8A29E;
+    --heading-primary: #F8FAFC;
+    --heading-secondary: #93C5FD;
+    --border-color: #37352F;
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --table-head: #2C2C2A;
+    --accent: #60A5FA;
+    --accent-soft: #1E293B;
+
+    --box-def-bg: #2A2A27;
+    --box-def-border: #A8A29E;
+    --box-caso-bg: #172554;
+    --box-caso-border: #1E40AF;
+    --box-alerta-bg: #450A0A;
+    --box-alerta-border: #991B1B;
+    --box-clave-bg: #422006;
+    --box-clave-border: #854D0E;
+    --box-ok-bg: #064E3B;
+    --box-ok-border: #059669;
+
+    --diag-bg: #262624;
+    --diag-border: #44403C;
+    --diag-node-bg: #1C1917;
+    --diag-arrow: #94A3B8;
+
+    --quiz-bg: #262624;
+    --quiz-opt-bg: #1C1917;
+    --quiz-opt-hover: #292524;
+    --quiz-ok-bg: #064E3B;
+    --quiz-ok-border: #34D399;
+    --quiz-ok-text: #D1FAE5;
+    --quiz-err-bg: #450A0A;
+    --quiz-err-border: #F87171;
+    --quiz-err-text: #FEE2E2;
+
+    --tag-bg: #1E293B;
+    --tag-text: #93C5FD;
+    --drawer-bg: #202020;
+    --overlay-bg: rgba(0, 0, 0, 0.65);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    max-width: 100vw;
+    overflow-x: clip;
+    padding-top: 56px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18.5px;
+    line-height: 1.72;
+    color: var(--text-main);
+    background-color: var(--bg-outer);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  code, pre, a, .source-list {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+    background: var(--bg-header);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .topbar-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-container);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-top:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  /* Ultra-thin Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 3px;
+    background: var(--border-color);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--heading-secondary);
+    transition: width 0.15s linear;
+  }
+
+  /* Drawer */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay-bg);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .drawer-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: min(340px, 90vw);
+    height: 100vh;
+    background: var(--drawer-bg);
+    border-left: 1px solid var(--border-color);
+    z-index: 210;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.25s ease;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .drawer.open {
+    right: 0;
+  }
+
+  .drawer-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--heading-primary);
+  }
+
+  .drawer-close {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drawer-search {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .drawer-search input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-outer);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .drawer-search input:focus {
+    border-color: var(--accent);
+  }
+
+  .drawer-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 18px 28px;
+  }
+
+  .drawer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .drawer-mod {
+    margin-bottom: 12px;
+  }
+
+  .drawer-mod > a {
+    display: block;
+    font-weight: 800;
+    font-size: 14.5px;
+    color: var(--heading-secondary);
+    text-decoration: none;
+    padding: 5px 6px;
+    border-radius: 6px;
+    line-height: 1.35;
+  }
+
+  .drawer-mod > a:hover {
+    background: var(--accent-soft);
+  }
+
+  .drawer-sub {
+    padding-left: 16px !important;
+    margin-top: 2px !important;
+  }
+
+  .drawer-sub a {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 4px 6px;
+    border-radius: 6px;
+    line-height: 1.35;
+  }
+
+  .drawer-sub a:hover {
+    background: var(--bg-outer);
+    color: var(--text-main);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 860px;
+    margin: 28px auto 60px;
+    padding: 48px 52px;
+    background: var(--bg-container);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      margin: 12px 10px 40px;
+      padding: 26px 20px;
+    }
+    body {
+      font-size: 17px;
+    }
+  }
+
+  /* Document Header */
+  .doc-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+
+  .doc-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--heading-secondary);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--heading-primary);
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .doc-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin: 0 0 18px;
+    line-height: 1.55;
+  }
+
+  .source-list {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--heading-secondary);
+    margin: 46px 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+    line-height: 1.3;
+    scroll-margin-top: 76px;
+  }
+
+  h3 {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--heading-primary);
+    margin: 32px 0 12px;
+    line-height: 1.35;
+    scroll-margin-top: 76px;
+  }
+
+  h4 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--heading-primary);
+    margin: 22px 0 8px;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  .ref-page {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--table-head);
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 4px;
+  }
+
+  /* Semantic Micro-boxes */
+  .box {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 0.96em;
+    line-height: 1.65;
+  }
+
+  .box p:last-child, .box ul:last-child {
+    margin-bottom: 0;
+  }
+
+  .box-label {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+    color: var(--heading-primary);
+  }
+
+  .box-def {
+    background: var(--box-def-bg);
+    border-left: 4px solid var(--box-def-border);
+    border-radius: 4px 12px 12px 4px;
+  }
+
+  .box-caso {
+    background: var(--box-caso-bg);
+    border: 1px solid var(--box-caso-border);
+  }
+
+  .box-alerta {
+    background: var(--box-alerta-bg);
+    border: 1px solid var(--box-alerta-border);
+  }
+
+  .box-clave {
+    background: var(--box-clave-bg);
+    border: 1px solid var(--box-clave-border);
+  }
+
+  .box-ok {
+    background: var(--box-ok-bg);
+    border: 1px solid var(--box-ok-border);
+  }
+
+  /* Grids & Cards */
+  .grid-2, .grid-3 {
+    display: grid;
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: var(--bg-container);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 0.93em;
+    line-height: 1.55;
+  }
+
+  .card-title {
+    font-weight: 800;
+    color: var(--heading-secondary);
+    margin-bottom: 8px;
+    font-size: 0.98em;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin: 22px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    line-height: 1.5;
+  }
+
+  th {
+    background: var(--table-head);
+    color: var(--heading-primary);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Responsive Visual Diagrams */
+  .diagram {
+    background: var(--diag-bg);
+    border: 1px solid var(--diag-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 24px 0;
+  }
+
+  .diagram-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--heading-secondary);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .diag-flow-h {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .diag-flow-v {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .diag-node {
+    background: var(--diag-node-bg);
+    border: 1px solid var(--diag-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 0.88em;
+    line-height: 1.4;
+    flex: 1 1 180px;
+    max-width: 100%;
+  }
+
+  .diag-node-main {
+    background: var(--accent-soft);
+    border: 1.5px solid var(--heading-secondary);
+    font-weight: 700;
+    color: var(--heading-primary);
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .diag-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--diag-arrow);
+    font-size: 1.15em;
+    padding: 2px 4px;
+  }
+
+  .diag-branch {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  @media (max-width: 640px) {
+    .diag-flow-h {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .diag-arrow-h {
+      transform: rotate(90deg);
+    }
+  }
+
+  /* Module Completion Control */
+  .mod-complete {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 26px 0 18px;
+  }
+
+  .complete-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--bg-outer);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+  }
+
+  .complete-label.checked {
+    background: var(--box-ok-bg);
+    border-color: var(--quiz-ok-border);
+    color: var(--quiz-ok-text);
+  }
+
+  .complete-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: #059669;
+    cursor: pointer;
+  }
+
+  /* Interactive Mini-Quiz */
+  .quiz-container {
+    background: var(--quiz-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 22px 0 36px;
+  }
+
+  .quiz-header {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--heading-secondary);
+    margin-bottom: 14px;
+  }
+
+  .quiz-q {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .quiz-q:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .quiz-prompt {
+    font-weight: 700;
+    font-size: 0.95em;
+    margin-bottom: 10px;
+    color: var(--heading-primary);
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quiz-opt {
+    text-align: left;
+    background: var(--quiz-opt-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.9em;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    background: var(--quiz-opt-hover);
+    border-color: var(--heading-secondary);
+  }
+
+  .quiz-opt.correct {
+    background: var(--quiz-ok-bg);
+    border-color: var(--quiz-ok-border);
+    color: var(--quiz-ok-text);
+    font-weight: 700;
+  }
+
+  .quiz-opt.wrong {
+    background: var(--quiz-err-bg);
+    border-color: var(--quiz-err-border);
+    color: var(--quiz-err-text);
+  }
+
+  .quiz-just {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--box-def-bg);
+    border-left: 3px solid var(--heading-secondary);
+    font-size: 0.88em;
+    line-height: 1.55;
+  }
+
+  .quiz-just.show {
+    display: block;
+  }
+
+  /* Print Styles */
+  @media print {
+    body, body.dark-mode {
+      background: #FFFFFF !important;
+      color: #292524 !important;
+      font-size: 11pt !important;
+      line-height: 1.55 !important;
+      padding-top: 0 !important;
+    }
+
+    .no-print, .topbar, .progress-track, .drawer, .drawer-overlay, .mod-complete {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #FFFFFF !important;
+    }
+
+    h1, h2, h3, h4, strong, th, .box-label, .card-title, .diagram-title {
+      color: #0f172a !important;
+    }
+
+    h2 {
+      color: #1e3a8a !important;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3, h4 {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .table-wrap, .box, .card, .diagram, .quiz-q, .quiz-container {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .box, .card, .diagram, th, .diag-node, .diag-node-main {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="topbar-title">Teoría del Delito: La Acción</div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-top" id="btnTheme" title="Alternar Modo Noche" aria-label="Alternar Modo Noche">🌙</button>
+      <button type="button" class="btn-top" id="btnOpenDrawer" aria-label="Abrir Índice">☰ Índice</button>
+      <button type="button" class="btn-top" id="btnPrint" aria-label="Exportar a PDF">🖨 PDF</button>
+    </div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<div class="drawer-overlay no-print" id="drawerOverlay"></div>
+<aside class="drawer no-print" id="drawer" aria-label="Índice temático">
+  <div class="drawer-header">
+    <h4>Índice del Curso</h4>
+    <button type="button" class="drawer-close" id="btnCloseDrawer" aria-label="Cerrar índice">✕</button>
+  </div>
+  <div class="drawer-search">
+    <input type="text" id="indexSearch" placeholder="Filtrar tema o palabra clave..." autocomplete="off">
+  </div>
+  <nav class="drawer-nav" id="drawerNav">
+    <ul>
+      <li class="drawer-mod">
+        <a href="#mod-1">§ 1. Fundamentos, Equivalencia Terminológica y Funciones de la Conducta</a>
+        <ul class="drawer-sub">
+          <li><a href="#sub-1-1">1.1 Equivalencia terminológica y situación legal</a></li>
+          <li><a href="#sub-1-2">1.2 Exclusividad de la conducta humana y entes excluidos</a></li>
+          <li><a href="#sub-1-3">1.3 Las cuatro funciones estructurales de la conducta</a></li>
+        </ul>
+      </li>
+      <li class="drawer-mod">
+        <a href="#mod-2">§ 2. Teorías de la Acción Penal</a>
+        <ul class="drawer-sub">
+          <li><a href="#sub-2-1">2.1 Clasificación metodológica: base óntica y normativa</a></li>
+          <li><a href="#sub-2-2">2.2 Teoría del causalismo</a></li>
+          <li><a href="#sub-2-3">2.3 Teoría del finalismo</a></li>
+          <li><a href="#sub-2-4">2.4 Teoría del funcionalismo</a></li>
+        </ul>
+      </li>
+      <li class="drawer-mod">
+        <a href="#mod-3">§ 3. Marco Legal, Elementos y Clasificación</a>
+        <ul class="drawer-sub">
+          <li><a href="#sub-3-1">3.1 Referencia sistemática legal (Artículo 11)</a></li>
+          <li><a href="#sub-3-2">3.2 Los tres elementos de la acción penal relevante</a></li>
+          <li><a href="#sub-3-3">3.3 El resultado penal relevante</a></li>
+          <li><a href="#sub-3-4">3.4 Clasificación de la conducta humana voluntaria</a></li>
+          <li><a href="#sub-3-5">3.5 La comisión por omisión (Artículo 13)</a></li>
+        </ul>
+      </li>
+      <li class="drawer-mod">
+        <a href="#mod-4">§ 4. Supuestos Clásicos de Ausencia de Acción</a>
+        <ul class="drawer-sub">
+          <li><a href="#sub-4-1">4.1 Panorama de exclusión de la acción</a></li>
+          <li><a href="#sub-4-2">4.2 Fuerza física irresistible (vis absoluta)</a></li>
+          <li><a href="#sub-4-3">4.3 Movimiento reflejo</a></li>
+          <li><a href="#sub-4-4">4.4 Movimiento reflejo vs. acto en cortocircuito</a></li>
+          <li><a href="#sub-4-5">4.5 Estado de inconsciencia absoluta</a></li>
+        </ul>
+      </li>
+      <li class="drawer-mod">
+        <a href="#mod-5">§ 5. El Iter Criminis (El Camino del Delito)</a>
+        <ul class="drawer-sub">
+          <li><a href="#sub-5-1">5.1 Fase interna y tratamiento penal</a></li>
+          <li><a href="#sub-5-2">5.2 Fase externa y punibilidad</a></li>
+        </ul>
+      </li>
+      <li class="drawer-mod">
+        <a href="#mod-6">§ 6. Actio Liberae in Causa</a>
+        <ul class="drawer-sub">
+          <li><a href="#sub-6-1">6.1 Interrogante de cierre y mecanismo</a></li>
+          <li><a href="#sub-6-2">6.2 Responsabilidad penal y fases de imputación</a></li>
+          <li><a href="#sub-6-3">6.3 Diferenciación entre delitos dolosos y culposos</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</aside>
+
+<main class="container">
+  <header class="doc-header">
+    <div class="doc-kicker">Derecho Penal • Teoría Jurídica del Delito</div>
+    <h1>La Conducta y la Acción en el Derecho Penal</h1>
+    <p class="doc-subtitle">Compilación documental literal estructurada en módulos temáticos, submódulos, cuadros comparativos, diagramas responsivos y autoevaluación interactiva.</p>
+    <div class="source-list"><strong>Fuente procesada:</strong> <code>TEORIA DEL DELITO-LA ACCIÓNl.docx</code></div>
+    <div class="tag-row">
+      <span class="tag">Conducta Humana</span>
+      <span class="tag">Causalismo, Finalismo y Funcionalismo</span>
+      <span class="tag">Omisión Impropia</span>
+      <span class="tag">Ausencia de Acción</span>
+      <span class="tag">Iter Criminis</span>
+      <span class="tag">Actio Liberae in Causa</span>
+    </div>
+  </header>
+
+  <!-- ==================== MÓDULO 1 ==================== -->
+  <section id="mod-1" class="module-section">
+    <h2>§ 1. Fundamentos, Equivalencia Terminológica y Funciones de la Conducta</h2>
+
+    <h3 id="sub-1-1">1.1 Equivalencia terminológica y situación legal en el Código Penal</h3>
+    <p><strong>¿Cuál es la equivalencia terminológica y la situación legal del concepto de conducta en el Derecho Penal?</strong></p>
+    <p>El análisis de la <strong>conducta</strong> constituye el primer y más indispensable filtro dentro de la <strong>teoría del delito</strong>. En el ordenamiento jurídico penal, la conducta no cuenta con una definición conceptual expresa o literal descrita por el legislador dentro de los artículos preliminares del <strong>Código Penal</strong>. Sin embargo, el sistema normativo y la dogmática penal operan bajo un entendimiento unificado de este concepto, utilizándolo como un término genérico que agrupa diversas expresiones del actuar humano.</p>
+
+    <h4>1. Equivalencia Terminológica del Concepto de Conducta</h4>
+    <p>Para la teoría del delito, el término "<strong>conducta</strong>" no es un concepto aislado, sino un macro-concepto que engloba distintas manifestaciones del comportamiento humano con relevancia jurídica.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Expresión Equivalente</th>
+            <th>Significado Técnico en el Derecho Penal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Acción</strong></td>
+            <td>Comportamiento humano activo; un "hacer" positivo que infringe una prohibición normativa.</td>
+          </tr>
+          <tr>
+            <td><strong>Omisión</strong></td>
+            <td>Comportamiento humano pasivo; un "dejar de hacer" aquello que el ordenamiento mandaba realizar.</td>
+          </tr>
+          <tr>
+            <td><strong>Hecho</strong></td>
+            <td>Acontecimiento del mundo exterior originado y controlado por la voluntad de una persona humana.</td>
+          </tr>
+          <tr>
+            <td><strong>Conducta</strong></td>
+            <td>Término genérico que describe la manifestación exterior de la voluntad humana.</td>
+          </tr>
+          <tr>
+            <td><strong>Comportamiento</strong></td>
+            <td>Sinónimo amplio que abarca tanto las formas activas (comisión) como pasivas (omisión).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>2. Situación Legal y el Vacío Normativo en el Código Penal</h4>
+    <div class="box box-def">
+      <span class="box-label">Referencia Legal</span>
+      <p>El Código Penal peruano —tomando como referencia sistemática el <strong>Artículo 11</strong>, el cual establece que "<strong>Son delitos y faltas las acciones u omisiones dolosas o culposas penadas por la ley</strong>"— no define qué es la acción o la conducta.</p>
+    </div>
+    <ul>
+      <li><strong>El porqué de la ausencia legal:</strong> El legislador penal no formula una definición abstracta de conducta porque esa labor le corresponde a la dogmática penal (la ciencia del derecho penal). El Código Penal se limita a presuponer la existencia de la conducta como el cimiento sobre el cual se construyen los demás filtros de la teoría del delito (<strong>tipicidad</strong>, <strong>antijuricidad</strong> y <strong>culpabilidad</strong>).</li>
+      <li><strong>Referencia Sistemática:</strong> Al mencionar "acciones u omisiones", el <strong>artículo 11 del Código Penal</strong> valida formalmente que la conducta puede manifestarse tanto en sentido activo como omisivo, convirtiéndose en el anclaje legal indispensable para el análisis punitivo.</li>
+    </ul>
+
+    <h4>3. Funciones Clave de la Conducta en el Derecho Penal</h4>
+    <p>La conducta cumple un rol técnico insustituible a través de cuatro funciones fundamentales dentro del sistema:</p>
+    <ul>
+      <li><strong>Función Política:</strong> Garantiza el <strong>principio de acto</strong> (derecho penal de acto y no de autor). Solo se sanciona al ser humano por lo que hace o deja de hacer, y jamás por su forma de ser, su personalidad o sus pensamientos internos (fase interna del <strong>iter criminis</strong>).</li>
+      <li><strong>Función de Base:</strong> Actúa como el primer estrato o cimiento indispensable de la teoría del delito. Si no hay conducta humana, los siguientes filtros (como el dolo, la culpa o la antijuricidad) ni siquiera llegan a evaluarse.</li>
+      <li><strong>Función de Enlace:</strong> Conecta el sustrato fáctico (el suceso real ocurrido en el mundo exterior) con la valoración jurídica realizada por el tipo penal.</li>
+      <li><strong>Función de Delimitación:</strong> Permite descartar de manera automática y preliminar aquellos sucesos donde interviene la naturaleza, los animales, las cosas inanimadas o los entes colectivos (personas jurídicas), los cuales carecen de la capacidad de exteriorizar una conducta penalmente relevante.</li>
+    </ul>
+
+    <div class="diagram">
+      <div class="diagram-title">Ámbito de Exclusión de la Conducta</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">Ámbito de Exclusión de la Conducta</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-branch">
+          <div class="diag-node"><strong>Animales</strong><br>No poseen voluntad humana guiada por sentido normativo</div>
+          <div class="diag-node"><strong>Cosas / Fuerzas de la Naturaleza</strong><br>Incapacidad de acción voluntaria</div>
+          <div class="diag-node"><strong>Personas Jurídicas</strong><br>Carecen de capacidad corporal de acción directa</div>
+        </div>
+      </div>
+    </div>
+
+    <h4>4. El Destinatario Exclusivo de la Conducta</h4>
+    <p>Un aspecto fundamental derivado de la naturaleza de la conducta es que solo es atribuible a la <strong>persona humana</strong>. Los animales, las fuerzas de la naturaleza, las cosas inanimadas y las personas jurídicas están categóricamente excluidas del concepto de conducta en el Derecho Penal. En el caso de las estructuras empresariales o corporativas, la dogmática penal moderna procesa la responsabilidad a través de imputaciones a los órganos de representación o individuos que integran dichas personas jurídicas, manteniendo intacto el principio de que la conducta penal es estrictamente un atributo del ser humano.</p>
+
+    <h3 id="sub-1-2">1.2 Exclusividad de la conducta humana y entes excluidos</h3>
+    <p><strong>¿A quién es atribuible exclusivamente la conducta en el Derecho Penal y quiénes quedan excluidos?</strong></p>
+    <p>La conducta con relevancia jurídico-penal se erige sobre un pilar dogmático fundamental: solo puede ser atribuida de manera exclusiva a la <strong>persona humana</strong>. Esto implica que cualquier manifestación o acontecimiento originado por entes distintos queda radicalmente fuera del concepto estricto de acción penal. Aunque el Código Penal no define expresamente un concepto dogmático de acción en su articulado, la teoría del delito y la sistemática legal parten de esta premisa inquebrantable para construir todo el sistema de atribución de responsabilidad.</p>
+
+    <h4>Las Funciones del Concepto de Conducta</h4>
+    <p>El concepto de conducta cumple un rol estructural y sistemático indispensable dentro de la teoría del delito a través de cuatro funciones clave:</p>
+    <ul>
+      <li><strong>Función Política:</strong> Delimita el ámbito de intervención del Estado, garantizando que el Derecho Penal solo juzgue al ser humano por lo que hace o deja de hacer, proscribiendo el derecho penal de autor o de mera predisposición subjetiva.</li>
+      <li><strong>Función de Base:</strong> Actúa como el soporte físico u óntico necesario sobre el cual se edifican los siguientes filtros de la teoría del delito (tipicidad, antijuridicidad y culpabilidad). Si no hay conducta humana, no se puede analizar ningún otro elemento.</li>
+      <li><strong>Función de Enlace:</strong> Conecta la voluntad interna del autor con el resultado exteriorizado en la realidad, permitiendo estructurar la relación de causalidad y la imputación.</li>
+      <li><strong>Función de Delimitación:</strong> Sirve para filtrar y descartar de forma temprana aquellos sucesos irrelevantes para el Derecho Penal, separando la acción humana voluntaria de los fenómenos de la naturaleza o actos de seres sin capacidad volitiva.</li>
+    </ul>
+
+    <h4>Entes Excluidos de la Capacidad de Acción Penal</h4>
+    <p>El principio de que la conducta penal solo es atribuible a la persona humana deja fuera a tres grandes grupos de entes que carecen de las condiciones necesarias para exteriorizar una acción penalmente relevante:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Categoría de Entes</th>
+            <th>¿Tienen capacidad de acción penal?</th>
+            <th>Justificación Dogmática</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Persona humana</strong></td>
+            <td>Sí (Sujeto exclusivo)</td>
+            <td>Posee sustrato psicofísico, consciencia, voluntad y capacidad de exteriorización conductual.</td>
+          </tr>
+          <tr>
+            <td><strong>Animales</strong></td>
+            <td>No (Excluidos)</td>
+            <td>Carecen de racionalidad, autoconciencia y de la capacidad psíquica de ser motivados por la norma penal.</td>
+          </tr>
+          <tr>
+            <td><strong>Cosas</strong></td>
+            <td>No (Excluidos)</td>
+            <td>Son objetos inanimados o fuerzas físicas puras, totalmente incapaces de albergar voluntad o iniciativa propia.</td>
+          </tr>
+          <tr>
+            <td><strong>Personas jurídicas</strong></td>
+            <td>No en sentido estricto (Excluidos dogmáticamente)</td>
+            <td>Carecen de cuerpo y mente propios; sin embargo, Marco teórico complementario: el derecho penal económico moderno ha desarrollado regímenes de responsabilidad autónoma para entes colectivos, operando mediante imputación a través de sus órganos de representación.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Esquema de Atribución del Sujeto de la Conducta</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">Sucesos del Mundo Real</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-branch">
+          <div class="diag-node" style="border-color: #10B981;"><strong>🟢 PERSONA HUMANA</strong><br>Sujeto Exclusivo de la Acción Penal</div>
+          <div class="diag-node" style="border-color: #EF4444;">
+            <strong>🔴 ENTES EXCLUIDOS DE LA ACCIÓN ESTRICTA</strong><br>
+            • Animales (Falta de capacidad volitiva y normativa)<br>
+            • Cosas (Ausencia total de vida y voluntad)<br>
+            • Personas Jurídicas (Ausencia de sustrato físico directo - <em>Ver matiz normativo</em>)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="sub-1-3">1.3 Las cuatro funciones estructurales de la conducta</h3>
+    <p><strong>¿Qué cuatro funciones cumple el concepto de conducta dentro del Derecho Penal?</strong></p>
+    <p><span class="ref-page">[p. 3]</span> El concepto de conducta —entendido dogmáticamente como equivalente a los términos de acción, omisión, hecho, conducta o comportamiento— constituye el cimiento indispensable sobre el cual se edifica toda la teoría del delito (p. 3). Aunque el Código Penal no contiene una definición explícita o conceptual de lo que es la conducta (p. 3), la ciencia penal le atribuye cuatro funciones estructurales esenciales para garantizar un sistema punitivo racional, democrático y respetuoso de los derechos fundamentales.</p>
+
+    <p><strong>1. Función Política</strong> — La función política cumple un rol de garantía constitucional y democrática. Su objetivo principal es establecer un límite infranqueable al poder punitivo del Estado.</p>
+    <ul>
+      <li><strong>El mecanismo:</strong> El derecho penal de un Estado democrático de derecho solo puede intervenir frente a comportamientos humanos externos y tangibles. Por mandato de esta función, se prohíbe tajantemente la punición del fuero interno (el pensamiento, los deseos o las actitudes morales no exteriorizadas), consagrando el principio de que los pensamientos no delinquen (<strong>cogitationis poenam nemo patitur</strong>).</li>
+      <li><strong>Trascendencia:</strong> Evita el arbitrio judicial y los abusos del poder estatal, asegurando que el sistema penal solo reaccione ante manifestaciones reales de la libertad humana que afecten la convivencia social.</li>
+    </ul>
+
+    <p><strong>2. Función de Base</strong> — La conducta actúa como el sustrato material o cimiento fundamental sobre el cual se levantan de manera sucesiva las demás categorías de la teoría del delito (tipicidad, antijuridicidad y culpabilidad).</p>
+    <ul>
+      <li><strong>El mecanismo:</strong> Si no existe un comportamiento humano base que cumpla con los requisitos mínimos de voluntariedad y exteriorización, resulta lógicamente imposible continuar con el análisis dogmático. No se puede analizar si un hecho es típico, antijurídico o culpable si previamente no se ha verificado la existencia de una conducta.</li>
+      <li><strong>Trascendencia:</strong> Funciona como el primer filtro metodológico del operador de justicia; si el análisis fracasa en este primer nivel, el examen del caso se archiva inmediatamente por inexistencia de delito.</li>
+    </ul>
+
+    <p><strong>3. Función de enlace</strong> — La función de enlace permite conectar y dar coherencia sistemática a todos los elementos que componen la teoría del delito.</p>
+    <ul>
+      <li><strong>El mecanismo:</strong> Actúa como el eje vertebrador que une el plano fáctico (el suceso ocurrido en la realidad natural o social) con el plano normativo (la valoración que hace el derecho penal a través de los tipos penales y las normas jurídicas). Permite que el injusto y la culpabilidad encuentren un soporte real sobre el cual asentarse.</li>
+      <li><strong>Trascendencia:</strong> Garantiza que la dogmática penal no sea un conjunto de abstracciones desconectadas de la realidad, sino un sistema armónico donde cada categoría presupone y complementa a la anterior.</li>
+    </ul>
+
+    <p><strong>4. Función de Delimitación</strong> — La función de delimitación permite excluir de entrada del ámbito del derecho penal aquellos sucesos, eventos o comportamientos que carecen absoluta y preliminarmente de relevancia jurídica.</p>
+    <ul>
+      <li><strong>El mecanismo:</strong> Mediante este filtro se marginan los sucesos provocados por animales, los daños causados por fuerzas de la naturaleza o por cosas inanimadas, así como los actos cometidos por personas jurídicas (que carecen de capacidad de acción humana directa) (p. 3). Asimismo, descarta aquellos supuestos donde, a pesar de intervenir una persona, el comportamiento carece de voluntad o control consciente (como ocurre en los supuestos de ausencia de acción: <strong>fuerza física irresistible</strong>, <strong>movimientos reflejos</strong> o <strong>estados de inconciencia absoluta</strong> descritos en las (p. 9) (p. 10) (p. 11)).</li>
+      <li><strong>Trascendencia:</strong> Concentra los recursos del sistema penal exclusivamente en aquello que puede ser racionalmente atribuible a la responsabilidad de una persona humana.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Función Estructural</th>
+            <th>Propósito Principal en el Sistema Penal</th>
+            <th>Efecto Práctico / Consecuencia Jurídica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Función Política</strong></td>
+            <td>Limitar el poder punitivo del Estado.</td>
+            <td>Impide sancionar el fuero interno o los meros pensamientos; exige exteriorización.</td>
+          </tr>
+          <tr>
+            <td><strong>Función de Base</strong></td>
+            <td>Servir de cimiento indispensable.</td>
+            <td>Condiciona la aplicación de las categorías siguientes (tipicidad, antijuridicidad, culpabilidad).</td>
+          </tr>
+          <tr>
+            <td><strong>Función de Enlace</strong></td>
+            <td>Articular el hecho con la norma.</td>
+            <td>Otorga coherencia sistemática entre el sustrato fáctico y la valoración jurídica.</td>
+          </tr>
+          <tr>
+            <td><strong>Función de Delimitación</strong></td>
+            <td>Filtrar y descartar sucesos irrelevantes.</td>
+            <td>Excluye animales, cosas, personas jurídicas y supuestos de ausencia de acción.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mod-complete no-print">
+      <label class="complete-label">
+        <input type="checkbox" class="mod-check" data-mod="mod-1"> Marcar módulo como completado
+      </label>
+    </div>
+
+    <div class="quiz-container" data-quiz="mod-1">
+      <div class="quiz-header">Autoevaluación Literal — § 1. Fundamentos y Funciones</div>
+      <div class="quiz-q" data-answer="B">
+        <div class="quiz-prompt">1. ¿Qué establece el Artículo 11 del Código Penal peruano citado como referencia sistemática?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Define de forma abstracta qué es la acción humana y sus límites biológicos.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) "Son delitos y faltas las acciones u omisiones dolosas o culposas penadas por la ley".</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) Establece la responsabilidad penal directa de los animales y las personas jurídicas.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «El Código Penal peruano —tomando como referencia sistemática el Artículo 11, el cual establece que "Son delitos y faltas las acciones u omisiones dolosas o culposas penadas por la ley"— no define qué es la acción o la conducta.»</div>
+      </div>
+      <div class="quiz-q" data-answer="C">
+        <div class="quiz-prompt">2. ¿Cuál de las cuatro funciones de la conducta consagra el principio cogitationis poenam nemo patitur?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Función de Enlace.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) Función de Delimitación.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) Función Política.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «1. Función Política [...] Por mandato de esta función, se prohíbe tajantemente la punición del fuero interno (el pensamiento, los deseos o las actitudes morales no exteriorizadas), consagrando el principio de que los pensamientos no delinquen (cogitationis poenam nemo patitur).»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 2 ==================== -->
+  <section id="mod-2" class="module-section">
+    <h2>§ 2. Teorías de la Acción Penal según su Fundamento Metodológico</h2>
+
+    <h3 id="sub-2-1">2.1 Clasificación metodológica: base óntica y base normativa</h3>
+    <p><strong>¿Cómo se clasifican las teorías que explican la acción según su fundamento metodológico?</strong></p>
+    <p>La clasificación de las teorías que explican la acción penal se estructura fundamentalmente sobre dos grandes bases metodológicas: la <strong>base óntica</strong> y la <strong>base normativa</strong>. Esta distinción metodológica determina si el concepto de acción se construye a partir de una realidad natural previa al derecho (el "ser" del comportamiento humano) o si se edifica a partir de valoraciones jurídicas y expectativas sociales (el sentido normativo del comportamiento).</p>
+
+    <p><strong>1. Base Óntica: El Causalismo y el Finalismo</strong> — Las teorías con base óntica parten de la premisa de que la acción es una categoría preexistente en la realidad natural, un dato ontológico que el derecho penal se limita a reconocer y regular antes de valorarlo jurídicamente. Dentro de este enfoque se encuentran:</p>
+    <ul>
+      <li><strong>El Causalismo:</strong> Define la acción bajo una perspectiva puramente naturalista y de causalidad mecánica. Sus componentes estructurales son el <strong>movimiento corporal</strong> sumado a un <strong>resultado transformador</strong> en el mundo exterior. En este enfoque clásico, la voluntad se analiza en otra categoría (la culpabilidad), por lo que la acción se reduce a un acontecer causal físico impulsado por una energía corporal.</li>
+      <li><strong>El Finalismo:</strong> Modifica la comprensión óntica al sostener que la acción humana no es meramente ciega o causal, sino final. Se compone de una <strong>conducta humana voluntaria</strong> unida indisolublemente a la <strong>finalidad</strong> (la dirección consciente que el autor imprime a su conducta hacia un objetivo preestablecido). Para el finalismo, la voluntad humana siempre está dotada de un fin, por lo que el <strong>dolo</strong> se desplaza desde la culpabilidad hacia el <strong>tipo penal</strong>.</li>
+    </ul>
+
+    <p><strong>2. Base Normativa: El Funcionalismo</strong> — A diferencia de las posturas anteriores, la base normativa abandona la búsqueda de un sustrato natural, ontológico o prejurídico de la acción, trasladando el fenómeno al terreno estrictamente jurídico-político.</p>
+    <ul>
+      <li><strong>El Funcionalismo:</strong> Sostiene que la existencia de la acción no depende de un fenómeno físico de la naturaleza humana, sino de la existencia de acción según el ordenamiento jurídico (norma). La acción se configura a partir del incumplimiento de un <strong>deber normativo o rol social</strong>. Si un individuo defrauda las expectativas normativas asociadas a su posición en la sociedad, el sistema jurídico le atribuye formalmente una conducta como acción penalmente relevante, adaptando el concepto a las necesidades de prevención y control del sistema penal.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Enfoque Metodológico</th>
+            <th>Teoría Asignada</th>
+            <th>Elementos Clave / Mecanismo</th>
+            <th>Naturaleza del Concepto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Base Óntica</strong></td>
+            <td>Causalismo</td>
+            <td>Movimiento corporal + Resultado transformador.</td>
+            <td>Hecho natural / Causalidad material.</td>
+          </tr>
+          <tr>
+            <td><strong>Base Óntica</strong></td>
+            <td>Finalismo</td>
+            <td>Conducta humana voluntaria + Finalidad.</td>
+            <td>Hecho guiado por voluntad y dirección final.</td>
+          </tr>
+          <tr>
+            <td><strong>Base Normativa</strong></td>
+            <td>Funcionalismo</td>
+            <td>Ordenamiento jurídico [norma] + Incumplimiento de rol social.</td>
+            <td>Atribución jurídica y expectativas normativas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Esquema Metodológico de las Teorías de la Acción</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">TEORÍAS DE LA ACCIÓN</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-branch">
+          <div class="diag-node">
+            <strong>BASE ÓNTICA</strong><br>
+            • Causalismo<br>
+            • Finalismo
+          </div>
+          <div class="diag-node">
+            <strong>BASE NORMATIVA</strong><br>
+            • Funcionalismo
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="sub-2-2">2.2 Teoría del causalismo</h3>
+    <p><strong>¿En qué consiste la teoría del causalismo para explicar la acción penal?</strong></p>
+    <p>El <strong>causalismo</strong> constituye una de las construcciones dogmáticas tradicionales dentro de la teoría del delito, sustentada sobre una <strong>base óntica</strong> (es decir, en datos de la naturaleza y fenómenos físicos observables, previos e independientes de cualquier valoración jurídica). Para esta corriente, la acción penal se concibe estrictamente como un acontecimiento causal en el mundo material, donde el derecho penal examina la conducta humana bajo la lógica causa-efecto propia de las ciencias naturales.</p>
+
+    <h4>Los Componentes Esenciales de la Acción Causalista</h4>
+    <p>El mecanismo de la acción bajo la óptica causalista se desglosa en dos factores indisolubles que operan en el plano físico:</p>
+    <ul>
+      <li><strong>Movimiento corporal:</strong> Consiste en la manifestación física exterior realizada por el sujeto activo. Puede manifestarse como un hacer positivo (una acción en sentido estricto, como accionar el gatillo de un arma) o una inactividad física reconducible a procesos causales. Lo relevante en esta etapa es que se trate de una conducta externa y perceptible por los sentidos, prescindiendo por completo de la finalidad o lo que el sujeto tenía en su mente al momento de actuar.</li>
+      <li><strong>Resultado transformador:</strong> Es la modificación o alteración concreta producida en la realidad exterior como consecuencia directa del movimiento corporal. Si el movimiento corporal no genera ningún cambio perceptible o lesión en el mundo exterior, no existe acción penalmente relevante bajo los cánones del causalismo clásico.</li>
+    </ul>
+    <p>La conexión entre ambos elementos se rige por las leyes de la física a través de la <strong>relación de causalidad</strong>.</p>
+
+    <div class="diagram">
+      <div class="diagram-title">Secuencia Causalista de la Acción</div>
+      <div class="diag-flow-h">
+        <div class="diag-node"><strong>Movimiento Corporal</strong><br>(Acción Exterior)</div>
+        <div class="diag-arrow diag-arrow-h">→</div>
+        <div class="diag-node"><strong>Nexo Causal Físico</strong></div>
+        <div class="diag-arrow diag-arrow-h">→</div>
+        <div class="diag-node"><strong>Resultado Transformador</strong><br>(Modificación del Mundo)</div>
+      </div>
+    </div>
+
+    <h4>Fundamento Doctrinal y El "Porqué" de su Concepción</h4>
+    <p>Históricamente, el causalismo (impulsado por el positivismo jurídico del siglo XIX y juristas como <strong>Franz von Liszt</strong> y <strong>Ernst von Beling</strong>) buscó dotar al derecho penal de un método científico, empírico y objetivo.</p>
+    <ul>
+      <li><strong>La separación de la subjetividad:</strong> Para los teóricos del causalismo, la acción debía ser un concepto "ciego" ante el dolo o la culpa. La pregunta sobre qué quería el autor o con qué finalidad actuó se reservaba exclusivamente para una categoría posterior del delito: la <strong>culpabilidad</strong>.</li>
+      <li><strong>Función sistemática:</strong> Cumplía un rol delimitador básico, permitiendo filtrar rápidamente qué hechos pertenecían al mundo del derecho penal (aquellos con trascendencia física y lesiva) y cuáles debían descartarse por ser meros pensamientos internos o procesos puramente biológicos sin intervención voluntaria relevante.</li>
+    </ul>
+
+    <h4>Comparativa de las Teorías que Explican la Acción</h4>
+    <p>De acuerdo con la evolución dogmática reflejada en el material de estudio, las tres grandes corrientes teóricas contrastan de la siguiente manera:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Teoría</th>
+            <th>Base de Análisis</th>
+            <th>Elementos Constitutivos de la Acción</th>
+            <th>Tratamiento de la Finalidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Causalismo</strong></td>
+            <td>Base Óntica (Naturalista)</td>
+            <td>Movimiento corporal + Resultado transformador.</td>
+            <td>Excluida de la acción; se analiza posteriormente en la culpabilidad (como dolo o culpa).</td>
+          </tr>
+          <tr>
+            <td><strong>Finalismo</strong></td>
+            <td>Base Óntica (Ontológica-Humana)</td>
+            <td>Conducta humana voluntaria + Finalidad.</td>
+            <td>Ubicada dentro de la propia acción, pues el hombre actúa siempre persiguiendo metas preestablecidas.</td>
+          </tr>
+          <tr>
+            <td><strong>Funcionalismo</strong></td>
+            <td>Base Normativa (Política-Criminal)</td>
+            <td>Existencia de acción según la norma + Incumplimiento de un deber normativo o rol social.</td>
+            <td>Supeditada a criterios político-criminales y de prevención general o integración normativa.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Matices, Críticas y Limitaciones del Causalismo</h4>
+    <p>A pesar de su rigor sistemático inicial, el modelo causalista enfrentó graves dificultades teóricas que propiciaron su superación hacia el finalismo:</p>
+    <ul>
+      <li><strong>Los delitos de omisión:</strong> En la omisión pura no existe un "movimiento corporal" causal positivo que transforme la realidad, lo que obligó a los causalistas a realizar malabares dogmáticos para encajar la inactividad dentro de un concepto físico de causa.</li>
+      <li><strong>La desatención del sentido social:</strong> Al reducir la acción a un mero nexo mecánico causa-efecto, conductas socialmente idénticas pero con finalidades radicalmente opuestas (por ejemplo, matar a alguien por legítima defensa versus asesinar por codicia) resultaban indistintas en la primera fase del análisis del delito.</li>
+    </ul>
+
+    <h3 id="sub-2-3">2.3 Teoría del finalismo</h3>
+    <p><strong>¿En qué consiste la teoría del finalismo para explicar la acción penal?</strong></p>
+    <p><span class="ref-page">[d. 4]</span> El <strong>finalismo</strong> se enmarca dentro de las teorías de <strong>base óntica</strong> —tal como se detalla en el material de estudio (d. 4)— y representa un cambio de paradigma frente al causalismo clásico al postular que la acción humana no es un mero acontecer causal mecánico y ciego, sino un acontecer regido por la voluntad orientada a un fin.</p>
+
+    <h4>Los Componentes Esenciales del Finalismo</h4>
+    <p>Para la teoría finalista, la estructura de la acción penalmente relevante se compone de la suma inseparable de dos elementos fundamentales:</p>
+    <ul>
+      <li><strong>Conducta humana voluntaria:</strong> Exige de manera inexorable que el comportamiento exteriorizado esté gobernado por la voluntad del sujeto humano (d. 4). Esto confirma la premisa fundamental de que el Derecho Penal solo regula conductas de personas humanas, excluyendo por completo a los animales, las cosas y las personas jurídicas (d. 3).</li>
+      <li><strong>Finalidad:</strong> Constituye el núcleo diferenciador del finalismo. A diferencia del causalismo (que entendía la voluntad solo como un impulso motor sin importar el contenido del pensamiento), el finalismo sostiene que el ser humano, gracias a su capacidad de previsión, puede anticipar mentalmente las consecuencias de su actuación, proponerse un objetivo y seleccionar conscientemente los medios necesarios para alcanzarlo. La acción es, por definición, "<strong>vidente</strong>" y no ciega.</li>
+    </ul>
+
+    <h4>Cuadro Comparativo: Causalismo vs. Finalismo</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Causalismo (d. 4)</th>
+            <th>Finalismo (d. 4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Base Teórica</strong></td>
+            <td>Base Óntica</td>
+            <td>Base Óntica</td>
+          </tr>
+          <tr>
+            <td><strong>Definición de Acción</strong></td>
+            <td>Movimiento corporal + Resultado transformador</td>
+            <td>Conducta humana voluntaria + Finalidad</td>
+          </tr>
+          <tr>
+            <td><strong>Naturaleza del Movimiento</strong></td>
+            <td>Mecánico, causal y ciego a la intención</td>
+            <td>Dirigido conscientemente hacia un fin específico</td>
+          </tr>
+          <tr>
+            <td><strong>Ubicación del Dolo</strong></td>
+            <td>En la Culpabilidad (como dolo malo)</td>
+            <td>En el Tipo Penal (como dolo natural/perteneciente al tipo subjetivo)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Estructura de la Acción según el Finalismo</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">CONDUCTA HUMANA</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-flow-h" style="width:100%;">
+          <div class="diag-node"><strong>VOLUNTAD</strong><br>(Exclusión de ausencias)</div>
+          <div class="diag-arrow">+</div>
+          <div class="diag-node"><strong>FINALIDAD</strong><br>(Orientación consciente)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Importancia Doctrinal y Consecuencia Práctica</span>
+      <p>La razón técnica e histórica de la irrupción del finalismo (liderada principalmente por <strong>Hans Welzel</strong>) radica en que el legislador prohíbe conductas porque están dirigidas a la lesión de bienes jurídicos concretos. Si la acción humana fuera un proceso puramente causal y natural, el Derecho no podría distinguir normativamente entre un homicidio imprudente y un homicidio doloso desde el nivel de la acción; el finalismo permite reconocer la dirección de la voluntad desde el inicio del análisis dogmático, trasladando el <strong>dolo</strong> desde la culpabilidad hacia el <strong>tipo penal subjetivo</strong>.</p>
+    </div>
+
+    <h3 id="sub-2-4">2.4 Teoría del funcionalismo</h3>
+    <p><strong>¿Cómo explica la acción penal la teoría del funcionalismo?</strong></p>
+    <p>El <strong>funcionalismo penal</strong> representa un giro copernicano en la dogmática jurídica, desplazando el centro de gravedad desde las estructuras ontológicas de la naturaleza hacia las exigencias y valoraciones del propio Derecho. Mientras que las corrientes tradicionales basaban la acción en fenómenos prejurídicos —como el movimiento corporal del causalismo o la voluntad finalista—, el funcionalismo de <strong>base normativa</strong> redefine la acción penal como una categoría construida jurídicamente en función de los fines del sistema penal y las expectativas de la sociedad.</p>
+
+    <p><strong>La Superación de las Bases Ónticas</strong> — Para comprender a fondo el funcionalismo, es imperativo entender qué abandona. Las teorías causales y finalistas se apoyaban en una base óntica (del ser), asumiendo que el derecho penal debía "descubrir" en la realidad natural qué era una acción antes de prohibirla. El funcionalismo rompe con esto al sostener que el Derecho Penal no regula realidades preexistentes de manera pasiva, sino que crea y delimita su propio objeto de estudio según criterios político-criminales y normativos.</p>
+    <p>La acción ya no es un simple acontecer físico con sentido psicológico, sino una construcción con sentido social y jurídico.</p>
+
+    <p><strong>Los Pilares Fundamentales del Funcionalismo</strong> — El modelo funcionalista, especialmente en sus vertientes sistémicas y normativistas, estructura la acción sobre dos ejes esenciales tal como se desprende del análisis dogmático:</p>
+    <ul>
+      <li><strong>Existencia según el ordenamiento jurídico (La Norma):</strong> Una conducta adquiere relevancia penal únicamente en la medida en que el ordenamiento jurídico, a través de sus normas, decide atribuirle ese significado. Si la norma no dota de sentido desvalorado a un comportamiento dentro del sistema social, este carece de relevancia para el derecho penal.</li>
+      <li><strong>Incumplimiento de un deber normativo o rol social:</strong> Todo individuo en sociedad ocupa una posición que conlleva expectativas de comportamiento institucionalizadas, denominadas <strong>roles sociales</strong>. La acción penalmente relevante se configura, por tanto, cuando el sujeto quebranta el rol que le asigna el ordenamiento, defraudando las expectativas normativas estables que la comunidad confía en que mantendrá.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Teoría</th>
+            <th>Base Teórica</th>
+            <th>Núcleo del Concepto de Acción</th>
+            <th>Criterio de Relevancia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Causalismo</strong></td>
+            <td>Óntica (Naturaleza)</td>
+            <td>Movimiento corporal + Resultado transformador del mundo exterior.</td>
+            <td>Nexo causal puramente físico entre la conducta y el resultado material.</td>
+          </tr>
+          <tr>
+            <td><strong>Finalismo</strong></td>
+            <td>Óntica (Estructura lógico-objetiva)</td>
+            <td>Conducta humana voluntaria + Finalidad (dirección hacia un fin determinado).</td>
+            <td>Control de la finalidad del acto guiado por la voluntad del autor.</td>
+          </tr>
+          <tr>
+            <td><strong>Funcionalismo</strong></td>
+            <td>Normativa (Sistema y Sociedad)</td>
+            <td>Existencia según el ordenamiento jurídico + Incumplimiento de rol.</td>
+            <td>Contradicción con el deber normativo y defraudación de expectativas sociales.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Mecanismo de Atribución Funcionalista</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">SOCIEDAD Y SISTEMA JURÍDICO</div>
+        <div class="diag-arrow">↓ Asigna roles y deberes normativos</div>
+        <div class="diag-node" style="width:100%; max-width:520px;"><strong>QUEBRANTAMIENTO DEL ROL SOCIAL</strong><br>(Incumplimiento del deber normativo exigible)</div>
+        <div class="diag-arrow">↓ Configura jurídicamente</div>
+        <div class="diag-node diag-node-main">ACCIÓN PENALMENTE RELEVANTE</div>
+      </div>
+    </div>
+
+    <p><strong>Mecanismo de Atribución y Consecuencias Dogmáticas</strong> — Bajo esta óptica, el análisis de la acción deja de ser una mera verificación mecánica de causas y efectos. Si un individuo actúa infringiendo el marco de su competencia institucional —su rol social—, el sistema lo identifica como autor de una conducta penalmente relevante. Esta perspectiva permite resolver con mayor precisión aquellos supuestos complejos donde las leyes penales modernas deben hacer frente a delitos de organización, omisiones complejas o intervenciones en estructuras empresariales, donde el dato puramente naturalista o causal resulta insuficiente para explicar la responsabilidad del sujeto.</p>
+
+    <div class="mod-complete no-print">
+      <label class="complete-label">
+        <input type="checkbox" class="mod-check" data-mod="mod-2"> Marcar módulo como completado
+      </label>
+    </div>
+
+    <div class="quiz-container" data-quiz="mod-2">
+      <div class="quiz-header">Autoevaluación Literal — § 2. Teorías de la Acción Penal</div>
+      <div class="quiz-q" data-answer="A">
+        <div class="quiz-prompt">1. ¿Dónde ubica el finalismo al dolo dentro de la estructura del delito?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) En el Tipo Penal (como dolo natural/perteneciente al tipo subjetivo).</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) En la Culpabilidad (como dolo malo).</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) En la Antijuridicidad formal.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Ubicación del Dolo | Causalismo: En la Culpabilidad (como dolo malo) | Finalismo: En el Tipo Penal (como dolo natural/perteneciente al tipo subjetivo).»</div>
+      </div>
+      <div class="quiz-q" data-answer="C">
+        <div class="quiz-prompt">2. Según el funcionalismo, ¿qué ocurre cuando un individuo defrauda las expectativas normativas asociadas a su posición en la sociedad?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Se aplica una causa de exclusión de la acción por base óntica.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) La conducta se analiza como un mero nexo físico causa-efecto.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) El sistema jurídico le atribuye formalmente una conducta como acción penalmente relevante.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Si un individuo defrauda las expectativas normativas asociadas a su posición en la sociedad, el sistema jurídico le atribuye formalmente una conducta como acción penalmente relevante, adaptando el concepto a las necesidades de prevención y control del sistema penal.»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 3 ==================== -->
+  <section id="mod-3" class="module-section">
+    <h2>§ 3. Marco Legal, Elementos y Clasificación de la Acción Penal</h2>
+
+    <h3 id="sub-3-1">3.1 Referencia sistemática legal: Artículo 11 del Código Penal</h3>
+    <p><strong>¿Cuál es la referencia sistemática legal de la acción en el Código Penal?</strong></p>
+    <p>La referencia sistemática de la acción en el ordenamiento penal se encuentra recogida de forma explícita en el <strong>Artículo 11 del Código Penal</strong>, el cual lleva por título "<strong>Delitos y faltas</strong>" y establece que: "<strong>Son delitos y faltas las acciones u omisiones dolosas o culposas penadas por la ley</strong>". Este precepto normativo actúa como la piedra angular o el punto de anclaje indispensable sobre el cual se edifican los demás filtros de la teoría del delito (tipicidad, antijuridicidad y culpabilidad).</p>
+
+    <h4>Desglose del Contenido Normativo del Artículo 11</h4>
+    <p>El enunciado legal no contiene una definición doctrinal abstracta de lo que es la acción —dado que la dogmática penal y la teoría general se encargan de conceptualizarla a través de bases ónticas y normativas—, pero sí delimita con precisión quirúrgica las formas de conducta humana que tienen relevancia para el derecho penal:</p>
+    <ul>
+      <li><strong>Acciones y Omisiones:</strong> El legislador reconoce que la conducta humana punible se manifiesta tanto en la realización de un movimiento corporal positivo o prohibido (acción o hacer) como en la abstención de realizar una conducta debida (omisión o dejar de hacer).</li>
+      <li><strong>Formas de Imputación Subjetiva (Dolo y Culpa):</strong> La norma exige que estas conductas estén guiadas por el dolo (intención y conocimiento) o la culpa (infracción de un deber de cuidado). No existe responsabilidad penal objetiva por el mero resultado fortuito.</li>
+      <li><strong>Principio de Legalidad:</strong> La exigencia de que tales acciones u omisiones estén expresamente "penadas por la ley" garantiza que ninguna conducta pueda ser considerada delito o falta si no cuenta con una previsión legal previa (<strong>principio de legalidad y taxatividad</strong>).</li>
+    </ul>
+
+    <h4>Función Sistemática y Dogmática</h4>
+    <ul>
+      <li><strong>Función de Base y Delimitación:</strong> Sirve como filtro inicial para descartar automáticamente cualquier suceso proveniente de animales, fuerzas de la naturaleza o entes inanimados que carezcan de voluntariedad o control humano, así como los actos de personas jurídicas (que carecen de capacidad de acción natural en este nivel).</li>
+      <li><strong>Función de Enlace:</strong> Conecta la parte general del derecho penal con la parte especial, estableciendo que cualquier tipo penal de la legislación especial o del código debe subsumirse necesariamente bajo la categoría de acción u omisión dolosa o culposa.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modalidad de Conducta</th>
+            <th>Base Normativa (Artículo 11)</th>
+            <th>Naturaleza del Comportamiento</th>
+            <th>Infracción del Ordenamiento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Acción</strong></td>
+            <td>Acciones dolosas o culposas</td>
+            <td>Activa (hacer)</td>
+            <td>Infracción de una norma prohibitiva</td>
+          </tr>
+          <tr>
+            <td><strong>Omisión</strong></td>
+            <td>Omisiones dolosas o culposas</td>
+            <td>Pasiva (dejar de hacer)</td>
+            <td>Infracción de una norma de mandato</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-def">
+      <span class="box-label">Marco Teórico Complementario</span>
+      <p>Mientras que el texto literal del código se limita a describir las modalidades normativas de conducta, la doctrina penal ha debatido históricamente si la acción posee una naturaleza puramente naturalista (causalismo: movimiento corporal más resultado) o si incorpora elementos rectores de la voluntad humana (finalismo: dirección final de la conducta hacia un objetivo), evolucionando modernamente hacia concepciones normativas donde la acción es entendida como el incumplimiento de un rol social o un deber normativo dentro del funcionalismo. No obstante, el anclaje legal positivo en el sistema penal sigue siendo la fórmula bifronte de la acción y la omisión consagrada en el artículo bajo análisis.</p>
+    </div>
+
+    <h3 id="sub-3-2">3.2 Los tres elementos esenciales de la acción penal relevante</h3>
+    <p><strong>¿Cuáles son los tres elementos que componen la acción penal relevante?</strong></p>
+    <p>La teoría del delito constituye el sistema de análisis estructurado para determinar si un hecho es punible. En su base se encuentra la acción (o conducta), la cual opera como el primer filtro dogmático y cumple una función política, de base, de enlace y de delimitación dentro del sistema penal. Aunque el Código Penal no define formalmente un concepto abstracto de acción en su articulado —limitándose a establecer en su artículo 11 que "son delitos y faltas las acciones u omisiones dolosas o culposas penadas por la ley"—, la dogmática penal exige la concurrencia de elementos específicos para calificarla como penalmente relevante.</p>
+
+    <p>Para que una conducta humana pueda ser considerada el punto de partida de un delito, debe articularse obligatoriamente a través de tres componentes estructurales:</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">1. Conducta humana exteriorizada voluntaria</div>
+        <p><strong>¿Qué es y cómo opera?</strong> Es el sustrato fáctico básico que consiste en un hacer (acción en sentido estricto) o un dejar de hacer (omisión) que se manifiesta en el mundo exterior. No se castigan los pensamientos, deseos o intenciones puramente internas (conforme al principio de exterioridad y al <strong>cogitationis poenam nemo patitur</strong>).</p>
+        <p><strong>Atributo exclusivo:</strong> Solo puede ser realizada por una persona humana. Quedan totalmente excluidos los animales, las fuerzas de la naturaleza, las cosas inanimadas y las personas jurídicas como sujetos de acción penal en este nivel.</p>
+        <p><strong>El requisito de la voluntad:</strong> Esta conducta debe estar regida por la voluntad humana, lo que significa que el individuo tiene el control potencial o real sobre su propio cuerpo. Si la voluntad está ausente (como en los supuestos de fuerza física irresistible, movimientos reflejos o estados de inconciencia absoluta), no existe acción penal.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Resultado penal relevante</div>
+        <p><strong>¿Qué es y cómo opera?</strong> Es la transformación de la realidad exterior exigida por el tipo penal. Este resultado no se limita únicamente al daño físico o material de una cosa, sino que jurídicamente se materializa en la lesión o la puesta en peligro de un bien jurídico protegido (por ejemplo, la vida, la libertad, el patrimonio).</p>
+        <p><strong>Importancia dogmática:</strong> Marca el impacto que la conducta humana genera sobre los intereses fundamentales resguardados por el ordenamiento jurídico penal.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Relación de causalidad</div>
+        <p><strong>¿Qué es y cómo opera?</strong> Es el nexo o vínculo objetivo que conecta lógicamente la conducta humana exteriorizada y voluntaria con el resultado penal producido.</p>
+        <p><strong>El mecanismo:</strong> Permite imputar materialmente el resultado a la acción del sujeto. Si se suprime mentalmente la conducta del autor y el resultado desaparece, se confirma preliminarmente la existencia de dicho vínculo causal (criterio tradicional de la <strong>condicio sine qua non</strong>), el cual posteriormente se complementa con filtros normativos como la <strong>imputación objetiva</strong>.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Elemento Clave</th>
+            <th>Descripción Esencial</th>
+            <th>Ámbito de Exclusión / Restricción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Conducta Humana Voluntaria</strong></td>
+            <td>Hacer o dejar de hacer exteriorizado y dirigido por la voluntad.</td>
+            <td>Animales, cosas, personas jurídicas, o supuestos de ausencia de acción (vis absoluta, reflejos).</td>
+          </tr>
+          <tr>
+            <td><strong>Resultado Penal Relevante</strong></td>
+            <td>Transformación de la realidad que genera lesión o puesta en peligro.</td>
+            <td>Conductas que no afecten ni pongan en riesgo ningún bien jurídico tutelado.</td>
+          </tr>
+          <tr>
+            <td><strong>Relación de Causalidad</strong></td>
+            <td>Nexo físico-objetivo que une la conducta con el resultado producido.</td>
+            <td>Cursos causales atípicos, intervención de terceros que rompen el nexo o casos fortuitos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sub-3-3">3.3 El resultado penal relevante</h3>
+    <p><strong>¿Qué se entiende por resultado penal relevante dentro de los elementos de la acción?</strong></p>
+    <p>El <strong>resultado penal relevante</strong> se define como aquella modificación o transformación de la realidad exterior que resulta indispensable para configurar la acción en sentido penal, siempre y cuando dicha alteración se traduzca concretamente en la <strong>lesión</strong> o en la <strong>puesta en peligro</strong> de un <strong>bien jurídico protegido</strong>. De acuerdo con el análisis sistemático de los elementos de la acción penal relevante, este concepto actúa como el puente indispensable entre la conducta humana exteriorizada (el hacer o dejar de hacer) y el objeto de tutela del ordenamiento jurídico, operando a través de una rigurosa relación de causalidad.</p>
+
+    <h4>1. El Mecanismo: ¿Cómo opera el resultado penal relevante?</h4>
+    <p>El proceso de configuración del resultado penal se despliega mediante una secuencia lógica y material:</p>
+    <ul>
+      <li><strong>La exteriorización de la conducta:</strong> El sujeto activo realiza un movimiento corporal voluntario (acción) o una abstención voluntaria ante un deber de actuar (omisión).</li>
+      <li><strong>La modificación del mundo exterior:</strong> Esa conducta proyecta su energía en la realidad física, generando un cambio perceptible (por ejemplo, el movimiento de un proyectil o la alteración de un documento).</li>
+      <li><strong>El nexo causal:</strong> Mediante la relación de causalidad, se comprueba que el cambio físico exterior es una consecuencia directa y lógica de la conducta ejecutada por el agente.</li>
+      <li><strong>La trascendencia normativa (Afectación del Bien Jurídico):</strong> El cambio físico deja de ser un simple suceso natural para convertirse en un resultado penal únicamente cuando recae sobre un interés protegido por el Derecho Penal (como la vida, la integridad física o el patrimonio), manifestándose de dos formas jurídicas posibles:
+        <ul>
+          <li><strong>Lesión:</strong> El menoscabo efectivo, destrucción o daño real del bien jurídico tutelado (ej. la privación de la vida en el homicidio).</li>
+          <li><strong>Puesta en peligro:</strong> La exposición del bien jurídico a una situación de riesgo real e inminente de sufrir una lesión, aun cuando esta no llegue a materializarse (característico de los delitos de peligro).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h4>2. La Razón Dogmática: ¿Por qué es fundamental este concepto?</h4>
+    <ul>
+      <li><strong>Principio de Lesividad:</strong> El Derecho Penal de un Estado democrático de derecho solo puede intervenir cuando se han afectado bienes jurídicos de terceros, proscribiendo el castigo de la moral, las ideas o los pensamientos (fase interna del iter criminis).</li>
+      <li><strong>Delimitación de Tipos Penales:</strong> Permite diferenciar entre los <strong>delitos de resultado material</strong> (donde se exige una modificación separable espacio-temporalmente de la conducta) y los <strong>delitos de mera actividad</strong> (donde la propia conducta descrita en el tipo penal agota la des valoración jurídica sin requerir un resultado externo adicional).</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Transformación Física Natural</th>
+            <th>Resultado Penal Relevante</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Naturaleza</strong></td>
+            <td>Cualquier cambio material o mecánico producido en el entorno físico.</td>
+            <td>Exclusivamente aquel cambio que afecta de manera directa a un bien jurídico protegido.</td>
+          </tr>
+          <tr>
+            <td><strong>Relevancia Jurídica</strong></td>
+            <td>Irrelevante para el Derecho Penal si no se vincula a una norma prohibitiva.</td>
+            <td>Esencial para la configuración típica del delito y la imputación de responsabilidad.</td>
+          </tr>
+          <tr>
+            <td><strong>Formas de Manifestación</strong></td>
+            <td>Movimientos de energía, desplazamiento de objetos o alteraciones físicas neutras.</td>
+            <td>Lesión efectiva o puesta en peligro concreta/abstracta del bien jurídico.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-def">
+      <span class="box-label">Marco Teórico Complementario</span>
+      <p>En la dogmática penal contemporánea, la doctrina suele distinguir entre el <strong>resultado en sentido naturalista</strong> (la modificación del mundo exterior perceptible por los sentidos) y el <strong>resultado en sentido jurídico</strong> (el menoscabo o puesta en peligro del bien jurídico protegido). Mientras que los delitos de mera actividad carecen del primer elemento (resultado naturalista), todos los delitos —incluidos estos últimos— presupone indefectiblemente un resultado en sentido jurídico, ya que la afectación al bien jurídico es el núcleo de la antijuricidad material y la razón de ser de la intervención punitiva del Estado.</p>
+    </div>
+
+    <h3 id="sub-3-4">3.4 Clasificación de la conducta humana voluntaria</h3>
+    <p><strong>¿Cómo se clasifica la conducta humana voluntaria en el Derecho Penal?</strong></p>
+    <p>La conducta humana constituye el primer filtro y la base fundamental de la teoría del delito. De acuerdo con el material de estudio, aunque no existe un concepto expreso en el Código Penal, esta noción cumple una función política, una función de base, una función de enlace y de delimitación. Asimismo, se equipara a términos como acción, omisión, hecho, conducta o comportamiento, y solo es atribuible a la persona humana, excluyendo explícitamente a los animales, las cosas y las personas jurídicas.</p>
+    <p>A nivel sistemático, el Artículo 11 del Código Penal establece que son delitos y faltas las acciones u omisiones dolosas o culposas penadas por la ley. Para que exista una acción penal relevante, deben concurrir elementos esenciales: una conducta humana exteriorizada y voluntaria (hacer o dejar de hacer), un resultado penal relevante (transformación de la realidad que implique lesión o puesta en peligro de un bien jurídico protegido) y la respectiva relación de causalidad.</p>
+
+    <p>La conducta humana voluntaria se manifiesta principalmente a través de dos vertientes: la <strong>acción</strong> y la <strong>omisión</strong>, subdividiéndose esta última en dos categorías normativas:</p>
+    <ul>
+      <li><strong>Acción:</strong> Corresponde a un comportamiento humano activo y exteriorizado que manifiesta una voluntad dirigida a realizar un movimiento corporal o una conducta positiva.</li>
+      <li><strong>Omisión Propia:</strong> Consiste en una abstención o inactividad penalmente relevante que simplemente incumple un deber de actuar establecido de manera directa en la ley.</li>
+      <li><strong>Omisión Impropia (Comisión por Omisión):</strong> Se configura cuando el sujeto no evita un resultado lesivo a pesar de tener el deber jurídico de impedirlo, equiparándose normativamente a la realización activa del tipo penal. Conforme al <strong>Artículo 13 del Código Penal</strong>, se sanciona al que omite impedir la realización del hecho punible bajo dos supuestos específicos:
+        <ul>
+          <li>Si tiene el deber jurídico de impedirlo o si crea un peligro inminente que fuera propio para producirlo.</li>
+          <li>Si la omisión corresponde a la realización del tipo penal mediante un hacer. La norma prevé expresamente que la pena del omiso podrá ser atenuada.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Manifestación</th>
+            <th>Descripción Técnica</th>
+            <th>Base / Referencia Legal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Acción</strong></td>
+            <td>Comportamiento activo o hacer positivo exteriorizado y voluntario.</td>
+            <td>Artículo 11 del Código Penal</td>
+          </tr>
+          <tr>
+            <td><strong>Omisión Propia</strong></td>
+            <td>Inactividad que incumple un deber de actuar consagrado en la ley.</td>
+            <td>Artículo 11 del Código Penal</td>
+          </tr>
+          <tr>
+            <td><strong>Omisión Impropia</strong></td>
+            <td>No evitar un resultado lesivo estando en posición de garante o deber jurídico.</td>
+            <td>Artículo 13 del Código Penal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sub-3-5">3.5 La comisión por omisión (Artículo 13 del Código Penal)</h3>
+    <p><strong>¿Qué requisitos establece el Artículo 13 del Código Penal para sancionar la omisión impropia o comisión por omisión?</strong></p>
+    <p>El <strong>Artículo 13 del Código Penal</strong> regula la denominada <strong>omisión impropia</strong> o <strong>comisión por omisión</strong>, constituyendo un mecanismo dogmático mediante el cual una persona que adopta una actitud pasiva (un no hacer) es sancionada como si hubiera realizado activamente el delito, debido a que tenía el deber específico de evitar que el resultado lesivo ocurriera.</p>
+    <p>A diferencia de la omisión propia —donde el tipo penal castiga la simple infracción de un mandato de actuar sin requerir un resultado material—, la comisión por omisión traslada al sujeto a la autoría de delitos de resultado (como el homicidio por omisión), equiparando su inacción con una conducta activa bajo estrictas condiciones legales.</p>
+
+    <h4>Requisitos Legales para la Sanción de la Omisión Impropia</h4>
+    <ul>
+      <li><strong>1. Deber jurídico de impedirlo o creación de un peligro inminente:</strong> El agente no es cualquier ciudadano, sino alguien que se encuentra en una <strong>posición de garante</strong> (deber jurídico especial de protección del bien jurídico) o que ha creado con su actuación previa un peligro inminente idóneo para producir el resultado típico.</li>
+      <li><strong>2. Equivalencia normativa (Realización del tipo penal mediante un hacer):</strong> La estructura de la inacción debe poseer el mismo desvalor material que una acción activa; es decir, la omisión del sujeto debe corresponderse lógicamente con la realización del tipo penal descrito como un hacer.</li>
+      <li><strong>3. Regla especial de atenuación de la pena:</strong> El precepto normativo contempla expresamente una facultad para el juzgador al señalar que "<strong>La pena del omiso podrá ser atenuada</strong>", reconociendo que la energía criminal o el desvalor de la acción en la pasividad suele ser menor en comparación con la ejecución activa directa.</li>
+    </ul>
+
+    <div class="diagram">
+      <div class="diagram-title">Estructura Sistémica de la Conducta Humana Voluntaria</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">CONDUCTA HUMANA VOLUNTARIA</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-branch">
+          <div class="diag-node"><strong>ACCIÓN</strong><br>(Hacer positivo / activo)</div>
+          <div class="diag-node">
+            <strong>OMISIÓN (Dejar de hacer)</strong>
+            <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+              <div class="diag-node" style="padding:8px;"><strong>OMISIÓN PROPIA</strong><br>Incumplimiento de deber legal directo</div>
+              <div class="diag-node" style="padding:8px;"><strong>OMISIÓN IMPROPIA</strong><br>(Comisión por omisión — Deber jurídico / Posición de garante)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Elemento Normativo</th>
+            <th>Contenido Técnico</th>
+            <th>Implicancia en el Delito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Deber Jurídico / Garante</strong></td>
+            <td>Obligación legal, contractual o institucional de proteger el bien jurídico, o creación previa de un peligro inminente.</td>
+            <td>Fundamenta la imputación del resultado al sujeto que no actúa.</td>
+          </tr>
+          <tr>
+            <td><strong>Equivalencia Normativa</strong></td>
+            <td>La omisión equivale estructuralmente a la realización del tipo penal mediante un hacer.</td>
+            <td>Permite aplicar los tipos penales de resultado activo a conductas pasivas.</td>
+          </tr>
+          <tr>
+            <td><strong>Atenuación Facultativa</strong></td>
+            <td>Regla legal que indica que la pena del omiso "podrá ser atenuada".</td>
+            <td>Otorga discrecionalidad al juez para moderar la sanción penal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mod-complete no-print">
+      <label class="complete-label">
+        <input type="checkbox" class="mod-check" data-mod="mod-3"> Marcar módulo como completado
+      </label>
+    </div>
+
+    <div class="quiz-container" data-quiz="mod-3">
+      <div class="quiz-header">Autoevaluación Literal — § 3. Marco Legal y Elementos</div>
+      <div class="quiz-q" data-answer="A">
+        <div class="quiz-prompt">1. ¿Qué criterio tradicional se menciona para comprobar preliminarmente el vínculo de causalidad?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) El criterio de la condicio sine qua non (supresión mental de la conducta).</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) La posición de garante contractual.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) La atenuación facultativa del Artículo 13.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Si se suprime mentalmente la conducta del autor y el resultado desaparece, se confirma preliminarmente la existencia de dicho vínculo causal (criterio tradicional de la condicio sine qua non), el cual posteriormente se complementa con filtros normativos como la imputación objetiva.»</div>
+      </div>
+      <div class="quiz-q" data-answer="B">
+        <div class="quiz-prompt">2. ¿Qué facultad contempla expresamente el Artículo 13 del Código Penal respecto de la pena en la omisión impropia?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) La pena será obligatoriamente aumentada en un tercio.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) "La pena del omiso podrá ser atenuada".</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) El omiso queda exento de toda sanción penal.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «El precepto normativo contempla expresamente una facultad para el juzgador al señalar que "La pena del omiso podrá ser atenuada", reconociendo que la energía criminal o el desvalor de la acción en la pasividad suele ser menor en comparación con la ejecución activa directa.»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 4 ==================== -->
+  <section id="mod-4" class="module-section">
+    <h2>§ 4. Supuestos Clásicos de Ausencia de Acción</h2>
+
+    <h3 id="sub-4-1">4.1 Panorama de los tres supuestos de ausencia de acción</h3>
+    <p><strong>¿Cuáles son los tres supuestos clásicos de ausencia de acción en la teoría del delito?</strong></p>
+    <p>En la estructura dogmática del delito, el primer filtro de análisis es la conducta humana. Si no existe una acción u omisión penalmente relevante, el edificio del delito se desploma de inmediato, volviendo innecesario evaluar la tipicidad, la antijuridicidad o la culpabilidad. Conforme al material de estudio, el Código Penal no contiene un concepto explícito de acción (limitándose a mencionar "acciones u omisiones" en su artículo 11), por lo que la dogmática penal delimita negativamente la conducta a través de los <strong>supuestos de ausencia de acción</strong>, escenarios donde falta por completo la voluntad humana consciente.</p>
+
+    <p><strong>1. Fuerza Física Irresistible (Vis Absoluta)</strong> — La fuerza física irresistible se configura cuando un agente externo ejerce sobre el sujeto una energía de naturaleza física de tal magnitud que anula totalmente su capacidad de movimiento y su voluntad. El sujeto no actúa; es utilizado como un mero instrumento u objeto mecánico de la fuerza natural o ajena.</p>
+    <ul>
+      <li><strong>Cómo opera:</strong> Una masa o energía exterior impacta de forma absoluta sobre el individuo (por ejemplo, un empujón violento por parte de un tercero en medio de una multitud que hace que la persona caiga y lesione a otra, o el desplazamiento físico provocado por un fenómeno natural extremo).</li>
+      <li><strong>Porqué excluye la acción:</strong> Al faltar el dominio corporal y la voluntariedad, el sujeto no dirige su conducta. Se rompe el nexo psíquico entre la persona y el resultado físico producido.</li>
+      <li><strong>Marco teórico complementario:</strong> Es fundamental distinguirla de la <strong>vis compulsiva</strong> (intimidación o amenaza). En la vis compulsiva, el fuero interno del sujeto no está totalmente anulado por una fuerza física, sino coaccionado psicológicamente; por ende, sí hay acción, aunque posteriormente se analice su relevancia en el ámbito de la culpabilidad o la exculpación.</li>
+    </ul>
+
+    <p><strong>2. Movimiento Reflejo</strong> — Los movimientos reflejos son reacciones corporales automáticas e involuntarias desencadenadas por estímulos fisiológicos externos o internos, donde la señal nerviosa no pasa por el cerebro consciente (la corteza cerebral).</p>
+    <ul>
+      <li><strong>Cómo opera:</strong> El estímulo físico impacta directamente en el sistema nervioso periférico y se procesa a nivel medular, generando una respuesta motora inmediata sin el concurso de la psique o la voluntad del individuo (por ejemplo, la reacción espasmódica ante una quemadura súbita o un estímulo médico en la rodilla).</li>
+      <li><strong>Porqué excluye la acción:</strong> Al no existir un paso por el cerebro consciente, la conducta carece de voluntariedad exteriorizada.</li>
+    </ul>
+
+    <p><strong>Distinción doctrinal clave:</strong> Es necesario diferenciar el movimiento reflejo puro del llamado "acto en cortocircuito" o reacción impulsiva automatizada.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Movimiento Reflejo</div>
+        <ul>
+          <li>No pasa por la corteza cerebral.</li>
+          <li>Voluntad totalmente ausente.</li>
+          <li>Inexistencia de delito (falta de acción).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Acto en Cortocircuito</div>
+        <ul>
+          <li>Sí pasa por el cerebro de forma sumamente veloz.</li>
+          <li>Voluntad presente (pero sin deliberación previa).</li>
+          <li>Hay delito (se analizan atenuantes).</li>
+        </ul>
+      </div>
+    </div>
+
+    <p><strong>3. Estado de Inconsciencia Absoluta</strong> — Este supuesto abarca aquellas situaciones patológicas o transitorias en las que el sujeto carece por completo de conciencia y de dominio sobre sus propios actos.</p>
+    <p><strong>Cómo opera:</strong> La mente del individuo se encuentra desconectada de la realidad exterior, impidiendo cualquier proceso cognitivo o volitivo. Las manifestaciones más clásicas estudiadas en la dogmática y presentes en el material incluyen:</p>
+    <ul>
+      <li><strong>El sonambulismo:</strong> Estados de actividad motora compleja realizados durante el sueño profundo sin consciencia.</li>
+      <li><strong>La hipnosis profunda:</strong> Cuando el sujeto se encuentra bajo un trance que anula su capacidad de autodeterminación consciente.</li>
+      <li><strong>Estados febriles extremos o desmayos:</strong> Colapsos de la consciencia absoluta donde el cuerpo puede realizar actos mecánicos desprovistos de dirección voluntaria.</li>
+    </ul>
+    <p><strong>Porqué excluye la acción:</strong> Sin conciencia, no hay voluntad. Un comportamiento ejecutado en un estado de inconsciencia absoluta no puede ser imputado como obra de una persona humana en sentido jurídico-penal.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Supuesto</th>
+            <th>Elemento Externo / Interno</th>
+            <th>Efecto sobre la Voluntad</th>
+            <th>Consecuencia Jurídico-Penal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fuerza física irresistible</strong></td>
+            <td>Agente externo / Naturaleza física</td>
+            <td>Anulación total</td>
+            <td>Exclusión de la acción (Falta el primer nivel)</td>
+          </tr>
+          <tr>
+            <td><strong>Movimiento reflejo</strong></td>
+            <td>Estímulo fisiológico</td>
+            <td>Ausencia absoluta (No pasa por la corteza)</td>
+            <td>Exclusión de la acción (Falta el primer nivel)</td>
+          </tr>
+          <tr>
+            <td><strong>Estado de inconsciencia</strong></td>
+            <td>Trastorno transitorio o patológico</td>
+            <td>Desconexión mental total</td>
+            <td>Exclusión de la acción (Falta el primer nivel)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sub-4-2">4.2 Fuerza física irresistible (vis absoluta)</h3>
+    <p><strong>¿Qué tres características definen a la fuerza física irresistible (vis absoluta) como supuesto de ausencia de acción?</strong></p>
+    <p><span class="ref-page">[p. 9]</span> La fuerza física irresistible (también conocida doctrinalmente como <strong>vis absoluta</strong>) constituye uno de los supuestos clásicos de ausencia de acción dentro de la teoría jurídica del delito (p. 9). Para que el Derecho Penal pueda reprochar una conducta a un individuo, el punto de partida indispensable es la existencia de una conducta humana voluntaria y exteriorizada. Cuando opera la vis absoluta, esta base antropológica y dogmática desaparece por completo, ya que el sujeto no actúa, sino que es meramente utilizado como un objeto o instrumento físico.</p>
+
+    <p><span class="ref-page">[p. 10]</span> El análisis técnico de este supuesto exige la concurrencia copulativa de tres requisitos fundamentales que determinan la exclusión de la acción penal (p. 10):</p>
+    <ul>
+      <li><strong>Agente externo:</strong> La energía o fuerza que sufre el individuo debe originarse estrictamente fuera de su propio ámbito interno. Puede provenir de la acción directa de otra persona (por ejemplo, alguien empuja con violencia extrema a un tercero haciéndole romper un escaparate) o de un fenómeno de la naturaleza (como una ráfaga de viento huracanado que arrastra a una persona contra un objeto). Nunca se considerará fuerza física irresistible si el impulso nace de los propios resortes psíquicos o biológicos internos del autor.</li>
+      <li><strong>Naturaleza física:</strong> La energía empleada debe ser estrictamente material, mecánica o corpórea. Esto la diferencia radicalmente de la intimidación psicológica, la amenaza moral o la coacción (<strong>vis compulsiva</strong>), donde el sujeto conserva un margen de decisión y voluntad, aunque este se encuentre gravemente condicionado o intimidado.</li>
+      <li><strong>Anulación total:</strong> La fuerza debe suprimir de manera absoluta la capacidad de movimiento y de autodeterminación del sujeto. El individuo queda reducido a una masa mecánica incapaz de oponer resistencia o de dirigir sus actos, convirtiéndose en una prolongación de la fuerza ajena o natural.</li>
+    </ul>
+
+    <p><strong>Mecanismo de Exclusión y Consecuencia Dogmática:</strong> El fundamento político y dogmático de este instituto radica en que el Derecho Penal solo se dirige a personas capaces de orientar sus actos conforme al sentido de la norma. Si el sujeto carece de dominio sobre su propio cuerpo debido a una energía exterior avasalladora, jurídicamente no está "haciendo" ni "dejando de hacer" nada en sentido penal; simplemente le están sucediendo cosas. Consecuentemente, al fracturarse el primer filtro de la teoría del delito (la acción), el análisis se detiene de inmediato. No se entra a valorar el dolo, la culpa, la antijuridicidad ni la culpabilidad, pues un movimiento mecánico causado por una fuerza irresistible no constituye delito bajo ninguna circunstancia.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio de Análisis</th>
+            <th>Fuerza Física Irresistible (Vis Absoluta)</th>
+            <th>Fuerza Moral o Intimidación (Vis Compulsiva)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Origen del estímulo</strong></td>
+            <td>Energía material exterior (persona o naturaleza).</td>
+            <td>Amenaza o coacción psicológica dirigida al psiquismo.</td>
+          </tr>
+          <tr>
+            <td><strong>Grado de afectación</strong></td>
+            <td>Anulación total de la voluntad y del movimiento corporal.</td>
+            <td>Disminución o coacción de la libertad, pero la voluntad subsiste.</td>
+          </tr>
+          <tr>
+            <td><strong>Efecto en la teoría del delito</strong></td>
+            <td>Ausencia de acción (Inexistencia de delito).</td>
+            <td>Hay acción; se analiza en el ámbito de la culpabilidad o inexculpabilidad.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Esquema del Filtro de Ausencia de Acción</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">ESTÍMULO EXTERIOR SOBRE EL CUERPO</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node" style="width:100%; max-width:460px;">¿Anula totalmente la movilidad y voluntad?</div>
+        <div class="diag-branch">
+          <div class="diag-node" style="border-color:#059669;"><strong>SÍ → VIS ABSOLUTA</strong><br>AUSENCIA DE ACCIÓN</div>
+          <div class="diag-node" style="border-color:#D97706;"><strong>NO → VIS COMPULSIVA</strong><br>HAY ACCIÓN (Analizar culpabilidad / coacción)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box box-alerta">
+      <span class="box-label">Regla Clave y Límite de Aplicación</span>
+      <p>La frontera dogmática más delicada se encuentra en la intensidad de la fuerza. Si la energía física aplicada por el agente externo solo disminuye o dificulta la resistencia del sujeto, pero no la anula por completo (es decir, el individuo aún tenía un margen mínimo de opción corporal), no se configura la fuerza física irresistible, por lo que la acción subsistirá y el análisis penal deberá continuar en los siguientes filtros dogmáticos.</p>
+    </div>
+
+    <h3 id="sub-4-3">4.3 Movimiento reflejo</h3>
+    <p><strong>¿Qué características esenciales determinan que un acto sea considerado un movimiento reflejo?</strong></p>
+    <p>El <strong>movimiento reflejo</strong> constituye una respuesta fisiológica automática e inmediata del organismo ante un estímulo externo o interno, la cual se procesa a nivel medular o subcortical sin la intervención de la corteza cerebral. En la estructura dogmática del delito, este supuesto se ubica dentro de las causales de ausencia de acción, impidiendo desde el primer nivel del análisis jurídico que el hecho pueda ser considerado penalmente relevante.</p>
+    <ul>
+      <li><strong>Ausencia absoluta de voluntad:</strong> El sujeto no desea, no decide ni dirige el movimiento corporal de ninguna manera. La reacción del cuerpo ocurre de forma completamente involuntaria y mecánica frente al estímulo.</li>
+      <li><strong>Falta de paso por el cerebro consciente:</strong> El impulso nervioso generado por el estímulo no atraviesa la corteza cerebral consciente. Al no existir esta conexión superior, se suprime cualquier posibilidad de procesamiento mental, deliberación o dirección final de la conducta.</li>
+    </ul>
+
+    <div class="diagram">
+      <div class="diagram-title">Vía del Movimiento Reflejo</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">Estímulo Externo o Interno</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node" style="width:100%; max-width:520px;"><strong>Arco Reflejo Medular / Subcortical</strong><br>→ (No pasa por la corteza cerebral)</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node diag-node-main">Movimiento Mecánico Automático → AUSENCIA DE ACCIÓN → INEXISTENCIA DE DELITO</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Movimiento Reflejo</th>
+            <th>Acto en Cortocircuito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Conexión cerebral</strong></td>
+            <td>No pasa por la corteza cerebral.</td>
+            <td>Sí pasa por el cerebro de forma veloz.</td>
+          </tr>
+          <tr>
+            <td><strong>Voluntad</strong></td>
+            <td>Totalmente ausente.</td>
+            <td>Presente (pero sin deliberación previa).</td>
+          </tr>
+          <tr>
+            <td><strong>Efecto Penal</strong></td>
+            <td>Inexistencia de delito (falta de acción).</td>
+            <td>Hay delito (se analiza si existen atenuantes).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Relevancia Dogmática y Consecuencia Jurídica:</strong> La importancia de los movimientos reflejos radica en su función delimitadora dentro del sistema penal. El artículo 11 del Código Penal exige que los delitos y faltas se sustenten en acciones u omisiones dolosas o culposas, lo cual presupone ineludiblemente una base de conducta humana voluntaria. Cuando un individuo experimenta un movimiento reflejo puro (por ejemplo, retirar bruscamente la mano al quemarse y golpear accidentalmente a alguien), el derecho penal declara la inexistencia de delito por falta de acción. Al no superarse este filtro inicial, el operador jurídico no necesita evaluar el dolo, la culpa, la antijuricidad ni la culpabilidad, ya que jurídicamente nunca existió una conducta atribuible al sujeto como obra de su voluntad.</p>
+
+    <h3 id="sub-4-4">4.4 Diferencias entre movimiento reflejo y acto en cortocircuito</h3>
+    <p><strong>¿Qué diferencias existen entre el movimiento reflejo y el acto en cortocircuito según los criterios penales?</strong></p>
+    <p>La distinción dogmática entre el <strong>movimiento reflejo</strong> y el <strong>acto en cortocircuito</strong> resulta fundamental en la teoría del delito para determinar si nos encontramos ante una conducta humana penalmente relevante (es decir, una acción susceptible de configurar un delito) o ante un supuesto de ausencia de acción.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Movimiento Reflejo</th>
+            <th>Acto en Cortocircuito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Conexión cerebral</strong></td>
+            <td>No pasa por la corteza cerebral.</td>
+            <td>Sí pasa por el cerebro de forma veloz.</td>
+          </tr>
+          <tr>
+            <td><strong>Voluntad</strong></td>
+            <td>Totalmente ausente.</td>
+            <td>Presente (pero sin deliberación).</td>
+          </tr>
+          <tr>
+            <td><strong>Efecto Penal</strong></td>
+            <td>Inexistencia de delito (falta de acción).</td>
+            <td>Hay delito (se analiza si hay atenuantes).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>1. Análisis de los Criterios Diferenciales</h4>
+    <p><strong>A. Conexión Cerebral (El mecanismo neurobiológico)</strong></p>
+    <ul>
+      <li><strong>Movimiento Reflejo:</strong> Corresponde a una respuesta fisiológica automática e incontrolable gestionada exclusivamente a nivel medular o subcortical. El impulso nervioso viaja desde el receptor hasta la médula espinal y regresa directamente al músculo efector sin involucrar a la corteza cerebral consciente. Un ejemplo clásico es la contracción muscular involuntaria al tocar una superficie hirviendo o el reflejo patelar. Al no existir procesamiento en el cerebro consciente, la estructura óntica de la conducta humana voluntaria se desmorona.</li>
+      <li><strong>Acto en Cortocircuito:</strong> A diferencia del anterior, este fenómeno sí involucra una conexión cerebral a través de la corteza, aunque ocurre a una velocidad fulminante (respuestas explosivas ante estímulos intensos, como una reacción de ira repentina o un sobresalto extremo). El estímulo ingresa al sistema nervioso central, es procesado cerebralmente de manera instantánea, pero salta los filtros habituales de la deliberación racional.</li>
+    </ul>
+
+    <p><strong>B. La Voluntad (El sustrato subjetivo)</strong></p>
+    <ul>
+      <li><strong>Movimiento Reflejo:</strong> La voluntad está totalmente ausente. El sujeto no decide realizar el movimiento ni tiene la capacidad de inhibirlo mediante un proceso psíquico consciente en el momento de producirse. Funciona como una mera maquinaria biológica ajena al control del yo.</li>
+      <li><strong>Acto en Cortocircuito:</strong> La voluntad sí está presente, pero se manifiesta de forma abreviada y carece de deliberación. El individuo actúa de manera impulsiva o emotiva, pero su psique participa en el impulso que desencadena la exteriorización corporal. Por esta razón, dogmáticamente se le reconoce un sustrato de voluntad que impide excluir la acción desde su base.</li>
+    </ul>
+
+    <p><strong>C. Efecto Penal y Consecuencias Dogmáticas</strong></p>
+    <ul>
+      <li><strong>Movimiento Reflejo:</strong> Al tratarse de un supuesto de ausencia de acción (al igual que la fuerza física irresistible o el estado de inconciencia absoluta), la conducta es atípica desde el primer filtro de la teoría del delito. No existe delito porque jurídicamente no hay una "conducta humana voluntaria".</li>
+      <li><strong>Acto en Cortocircuito:</strong> Al comprobarse que el impulso pasó por el cerebro y cuenta con un mínimo de voluntad, sí existe delito en cuanto al análisis de la acción. Sin embargo, el hecho de que se haya ejecutado sin deliberación previa abre la puerta para analizar posteriormente la presencia de atenuantes (como una emoción violenta u otras circunstancias modificatorias de la responsabilidad penal) en etapas subsiguientes de la teoría del delito, como la culpabilidad.</li>
+    </ul>
+
+    <div class="diagram">
+      <div class="diagram-title">Esquema de Procesamiento Neuronal y Penal</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">Estímulo / Acontecimiento</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-branch">
+          <div class="diag-node">
+            <strong>Movimiento Reflejo</strong><br>
+            • Vía: Reflejo medular (sin corteza cerebral)<br>
+            • Voluntad: Ausente<br>
+            • Consecuencia: Ausencia de Acción (Inexistencia de delito)
+          </div>
+          <div class="diag-node">
+            <strong>Acto en Cortocircuito</strong><br>
+            • Vía: Conexión cerebral veloz (corteza activada)<br>
+            • Voluntad: Presente (sin deliberación)<br>
+            • Consecuencia: Hay Acción / Delito (analizar atenuantes)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="sub-4-5">4.5 Estado de inconsciencia absoluta</h3>
+    <p><strong>¿Qué ejemplos se señalan dentro de los estados de inconsciencia absoluta que excluyen la acción?</strong></p>
+    <p>El <strong>estado de inconsciencia absoluta</strong> se constituye como uno de los supuestos dogmáticos de ausencia de acción dentro de la teoría del delito, operando en el primer filtro del análisis dogmático. Para que exista un delito, la base indispensable es la presencia de una conducta humana exteriorizada y voluntaria (hacer o dejar de hacer). Cuando se presenta un estado de inconsciencia absoluta, se anula por completo la capacidad del individuo para orientar sus movimientos conforme al sentido y dirigir su voluntad, lo que destruye el cimiento mismo de la acción penalmente relevante.</p>
+    <p><strong>El Mecanismo y el "Por Qué" Dogmático:</strong> El fundamento de esta exclusión radica en que el derecho penal moderno sanciona conductas humanas gobernadas por la voluntad (en concordancia con las bases ónticas del finalismo expuestas en el material de estudio). Si el cerebro humano se encuentra desconectado de los centros superiores de consciencia y control motor, los movimientos realizados por el cuerpo ya no provienen de una persona actuando como ente biopsicosocial consciente, sino meramente de una masa corporal en movimiento por causas fisiológicas o externas.</p>
+
+    <h4>Análisis de los Supuestos Específicos</h4>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Hipnosis</div>
+        <p>Se refiere a estados de sugestión profunda inducida donde el sujeto pierde el control consciente sobre sus actos corporales, quedando bajo el dominio del hipnotizador o sumido en un trance tan profundo que su voluntad deliberativa queda suspendida. Si bajo este estado el sujeto realiza un movimiento lesivo, este no le es imputable como acción propia.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Sonambulismo</div>
+        <p>Corresponde a un trastorno parasomnio del sueño profundo. Durante un episodio sonámbulo, la persona ejecuta conductas complejas (como levantarse, caminar, manipular objetos o incluso conducir) completamente dormida y desprovista de autoconciencia. Los actos ejecutados en este estado carecen de finalidad y voluntad penalmente exigibles.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio Dogmático</th>
+            <th>Perturbación Parcial o Leve</th>
+            <th>Estado de Inconsciencia Absoluta</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Control Consciente</strong></td>
+            <td>Disminuido pero presente de forma fragmentaria.</td>
+            <td>Anulado por completo (ausencia total).</td>
+          </tr>
+          <tr>
+            <td><strong>Voluntariedad</strong></td>
+            <td>Afectada pero no destruida en su base.</td>
+            <td>Inexistente (no hay voluntad rectora).</td>
+          </tr>
+          <tr>
+            <td><strong>Efecto en la Teoría del Delito</strong></td>
+            <td>Se analiza en la Culpabilidad (inimputabilidad o atenuación).</td>
+            <td>Exclusión de la Acción (se detiene el análisis en el primer nivel).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Esquema de Exclusión por Ausencia de Acción del Delito</div>
+      <div class="diag-flow-v">
+        <div class="diag-node diag-node-main">Estímulo o Situación</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node" style="width:100%; max-width:440px;"><strong>Estado de Inconsciencia Absoluta</strong><br>(Hipnosis / Sonambulismo)</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node" style="width:100%; max-width:440px;">Anulación Total de la Voluntad</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node diag-node-main">AUSENCIA DE ACCIÓN (Inexistencia de delito)</div>
+      </div>
+    </div>
+
+    <div class="box box-alerta">
+      <span class="box-label">Marco Teórico Complementario</span>
+      <p>La doctrina penal destaca rigurosamente que el juez debe comprobar con pericias médicas o psicológicas fehacientes que el estado de inconsciencia era real y absoluto al momento del hecho. Si el sujeto provocó dolosa o culposamente su propio estado de inconsciencia para delinquir (por ejemplo, el guardia que se duerme a propósito o se embriaga para cometer un delito), se activaría la figura de la <strong>actio libera in causa</strong>, trasladando la responsabilidad al momento anterior en que el sujeto sí tenía dominio de su voluntad.</p>
+    </div>
+
+    <div class="mod-complete no-print">
+      <label class="complete-label">
+        <input type="checkbox" class="mod-check" data-mod="mod-4"> Marcar módulo como completado
+      </label>
+    </div>
+
+    <div class="quiz-container" data-quiz="mod-4">
+      <div class="quiz-header">Autoevaluación Literal — § 4. Supuestos de Ausencia de Acción</div>
+      <div class="quiz-q" data-answer="A">
+        <div class="quiz-prompt">1. ¿Qué ocurre si la energía física aplicada por un agente externo solo disminuye o dificulta la resistencia del sujeto, sin anularla por completo?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) No se configura la fuerza física irresistible, por lo que la acción subsistirá.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) Se excluye automáticamente la acción por vis absoluta.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) Se equipara a un movimiento reflejo medular.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Si la energía física aplicada por el agente externo solo disminuye o dificulta la resistencia del sujeto, pero no la anula por completo (es decir, el individuo aún tenía un margen mínimo de opción corporal), no se configura la fuerza física irresistible, por lo que la acción subsistirá y el análisis penal deberá continuar en los siguientes filtros dogmáticos.»</div>
+      </div>
+      <div class="quiz-q" data-answer="B">
+        <div class="quiz-prompt">2. ¿En qué se diferencia la conexión cerebral del acto en cortocircuito respecto del movimiento reflejo?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Ninguno de los dos pasa por la corteza cerebral.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) El acto en cortocircuito sí pasa por el cerebro de forma veloz; el movimiento reflejo no pasa por la corteza cerebral.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) El movimiento reflejo implica deliberación previa.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Conexión cerebral | Movimiento Reflejo: No pasa por la corteza cerebral. | Acto en Cortocircuito: Sí pasa por el cerebro de forma veloz.»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 5 ==================== -->
+  <section id="mod-5" class="module-section">
+    <h2>§ 5. El Iter Criminis (El Camino del Delito)</h2>
+
+    <h3 id="sub-5-1">5.1 Fase interna del iter criminis y su tratamiento penal</h3>
+    <p><strong>¿Qué etapas componen la fase interna del iter criminis y cuál es su tratamiento penal?</strong></p>
+    <p>La <strong>fase interna</strong> del <strong>iter criminis</strong> (el camino del delito) representa el proceso puramente anímico y psicológico que transcurre exclusivamente en la mente del sujeto antes de manifestarse en el mundo exterior. Conforme se visualiza en la estructura sistemática del material de estudio, esta etapa se divide en tres momentos progresivos que reflejan la evolución de la voluntad criminal:</p>
+
+    <ul>
+      <li><strong>Ideación:</strong> Es el punto de partida cognitivo donde surge por primera vez en la mente del agente la representación abstracta o concreta de cometer un delito. Puede aparecer de forma espontánea o como respuesta a un estímulo externo, pero en este punto la idea es meramente contemplativa.</li>
+      <li><strong>Deliberación:</strong> Una vez concebida la idea, el individuo realiza un proceso de ponderación mental. Evalúa los motivos a favor y en contra de ejecutar el ilícito, sopesa los riesgos, calcula las posibles consecuencias, analiza los medios disponibles y pondera el costo-beneficio de su decisión.</li>
+      <li><strong>Resolución:</strong> Es el momento culminante del proceso interno. El sujeto toma la decisión firme, definitiva e irrevocable de cometer el delito. Su voluntad criminal se cristaliza, aunque la conducta todavía permanezca estrictamente confinada en su esfera subjetiva.</li>
+    </ul>
+
+    <div class="box box-ok">
+      <span class="box-label">Tratamiento Penal y Racionalidad Dogmática</span>
+      <p>El principio rector absoluto aplicable a esta fase es que <strong>la fase interna no es sancionable (No sancionable)</strong>. El Derecho Penal moderno, asentado sobre los principios del Estado de Derecho, el respeto a la dignidad humana y el principio de exterioridad, rechaza categóricamente la punición de los pensamientos o deseos. Sancionar el fuero interno vulneraría el principio de lesividad y convertiría al sistema penal en un derecho de autor o de peligrosidad subjetiva, donde se juzgaría a la persona por lo que "piensa" y no por lo que "hace". El apotegma clásico resume esta garantía: <strong>cogitationis poenam nemo patitur</strong> (nadie puede ser castigado por sus pensamientos).</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fase del Iter Criminis</th>
+            <th>Componentes / Etapas</th>
+            <th>Tratamiento Penal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fase Interna</strong></td>
+            <td>1. Ideación<br>2. Deliberación<br>3. Resolución</td>
+            <td>No sancionable (Inmunidad del fuero interno y del pensamiento).</td>
+          </tr>
+          <tr>
+            <td><strong>Fase Externa</strong></td>
+            <td>4. Actos preparatorios<br>5. Actos de ejecución (Tentativa)<br>6. Consumación<br>7. Agotamiento</td>
+            <td>Sancionable (Los actos preparatorios son punibles de manera excepcional; la tentativa y consumación son plenamente punibles).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Iter Criminis: El Camino del Delito</div>
+      <div class="diag-flow-h">
+        <div class="diag-node">
+          <strong>FASE INTERNA (No Sancionable)</strong><br>
+          1. Ideación<br>
+          2. Deliberación<br>
+          3. Resolución
+        </div>
+        <div class="diag-arrow diag-arrow-h">→</div>
+        <div class="diag-node">
+          <strong>FASE EXTERNA (Sancionable)</strong><br>
+          4. Actos preparatorios<br>
+          5. Actos de ejecución<br>
+          6. Consumación<br>
+          7. Agotamiento
+        </div>
+      </div>
+    </div>
+
+    <p><em>Marco teórico complementario:</em> A nivel dogmático, la distinción entre fase interna y externa marca la frontera entre la tipicidad penal y la libertad de conciencia. Mientras la decisión no se traduzca en un "hacer o dejar de hacer" exteriorizado que vulnere el ordenamiento, el Derecho Penal carece de competencia punitiva, pues la simple voluntad sin acción carece de la materialidad exigida por el tipo penal objetivo.</p>
+
+    <h3 id="sub-5-2">5.2 Fase externa del iter criminis y su punibilidad</h3>
+    <p><strong>¿Qué etapas integran la fase externa del iter criminis y cómo se determina su punibilidad?</strong></p>
+    <p>La <strong>fase externa</strong> del <strong>iter criminis</strong> (el camino del delito) representa el momento exacto en que el sujeto activo traslada su resolución criminal desde el ámbito puramente mental e interno —el cual es inescrutable y no punible— hacia su manifestación y desarrollo en el mundo exterior. Esta fase se estructura en cuatro etapas progresivas que determinan los diferentes umbrales de la intervención punitiva del Estado.</p>
+
+    <ul>
+      <li><strong>Actos preparatorios:</strong> Son aquellas conductas previas destinadas a instrumentar, facilitar, planificar o asegurar la ejecución de un delito (por ejemplo, la compra de un arma o la vigilancia prolongada de un objetivo). Como regla general, estos actos no son punibles debido al principio de lesividad y al respeto de la esfera privada, ya que son equívocos y no lesionan ni ponen en peligro directo el bien jurídico protegido. Únicamente se sancionan de manera excepcional cuando el legislador los tipifica de forma independiente como delitos autónomos (por ejemplo, la conspiración o la asociación ilícita).</li>
+      <li><strong>Actos de ejecución (Tentativa):</strong> Constituyen el inicio directo de la realización del tipo penal. En este punto, el sujeto abandona la preparación y traspasa la frontera hacia la ejecución de la conducta prohibida, poniendo en peligro real el bien jurídico. A partir de esta etapa, la conducta se vuelve plenamente sancionable en grado de <strong>tentativa</strong>.</li>
+      <li><strong>Consumación:</strong> Se produce cuando el autor realiza de manera íntegra y perfecta todos los elementos constitutivos descritos en el tipo penal (por ejemplo, la muerte de la víctima en el delito de homicidio o la sustracción del bien en el hurto).</li>
+      <li><strong>Agotamiento:</strong> Es una fase posterior a la consumación en la cual el autor logra concretar la finalidad ulterior, el beneficio o el provecho personal que motivó su actuar delictivo (por ejemplo, el cobro efectivo del rescate en un secuestro). Si bien no altera la tipicidad básica del delito ya consumado, puede ser tomado en cuenta por el juzgador al momento de individualizar y graduar la pena.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Etapa de la Fase Externa</th>
+            <th>Descripción Conceptual</th>
+            <th>Criterio de Punibilidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Actos Preparatorios</strong></td>
+            <td>Conductas instrumentales previas para facilitar el delito.</td>
+            <td>No punibles (salvo excepción legal expresa como delitos autónomos).</td>
+          </tr>
+          <tr>
+            <td><strong>Actos de Ejecución</strong></td>
+            <td>Inicio directo de la afectación al tipo penal (Tentativa).</td>
+            <td>Sancionable (Umbral general de intervención estatal).</td>
+          </tr>
+          <tr>
+            <td><strong>Consumación</strong></td>
+            <td>Realización completa de los elementos del tipo penal.</td>
+            <td>Sancionable (Delito consumado).</td>
+          </tr>
+          <tr>
+            <td><strong>Agotamiento</strong></td>
+            <td>Consecución del objetivo ulterior o beneficio final.</td>
+            <td>Sancionable (Relevante para la individualización de la pena).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-def">
+      <span class="box-label">Marco Teórico Complementario</span>
+      <p>Dogmáticamente, la razón por la cual los actos preparatorios son impunes como regla general descansa en el <strong>carácter fragmentario del derecho penal</strong> y el <strong>principio de intervención mínima</strong>. El Estado democrático de derecho solo puede limitar la libertad de los ciudadanos cuando existe una amenaza patente y directa contra los bienes jurídicos, reservando el poder punitivo para los actos de ejecución donde el peligro se vuelve concreto e inequívoco.</p>
+    </div>
+
+    <div class="mod-complete no-print">
+      <label class="complete-label">
+        <input type="checkbox" class="mod-check" data-mod="mod-5"> Marcar módulo como completado
+      </label>
+    </div>
+
+    <div class="quiz-container" data-quiz="mod-5">
+      <div class="quiz-header">Autoevaluación Literal — § 5. El Iter Criminis</div>
+      <div class="quiz-q" data-answer="C">
+        <div class="quiz-prompt">1. ¿Cuáles son las tres etapas progresivas de la fase interna del iter criminis?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Actos preparatorios, tentativa y consumación.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) Deliberación, ejecución y agotamiento.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) Ideación, deliberación y resolución.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Fase Interna | 1. Ideación 2. Deliberación 3. Resolución | No sancionable (Inmunidad del fuero interno y del pensamiento).»</div>
+      </div>
+      <div class="quiz-q" data-answer="A">
+        <div class="quiz-prompt">2. ¿Cuándo son punibles los actos preparatorios según el texto?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Únicamente de manera excepcional cuando el legislador los tipifica de forma independiente como delitos autónomos.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) Siempre, desde que surge la resolución criminal.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) Nunca, bajo ninguna excepción legal.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Únicamente se sancionan de manera excepcional cuando el legislador los tipifica de forma independiente como delitos autónomos (por ejemplo, la conspiración o la asociación ilícita).»</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÓDULO 6 ==================== -->
+  <section id="mod-6" class="module-section">
+    <h2>§ 6. Actio Liberae in Causa (Acción Libre en su Causa)</h2>
+
+    <h3 id="sub-6-1">6.1 Interrogante de cierre y mecanismo de la actio liberae in causa</h3>
+    <p><strong>¿Qué interrogante plantea el cierre de la sesión sobre la actio liberae in causa?</strong></p>
+    <p>La figura de la <strong>actio liberae in causa</strong> (acciones libres en su causa) se introduce como una cuestión problemática fundamental al cierre del estudio de los supuestos de ausencia de acción y el iter criminis. Su formulación plantea un interrogante crítico dentro de la teoría del delito: ¿qué ocurre jurídicamente cuando un sujeto se coloca voluntaria o imprudentemente en un estado de inconsciencia absoluta o incapacidad para luego cometer un delito en ese estado?</p>
+
+    <h4>El Mecanismo y la Fundamentación Técnica</h4>
+    <ul>
+      <li><strong>Fase Previa (Acción Libre):</strong> El agente toma una decisión inicial en plena consciencia y libertad (por ejemplo, decide embriagarse deliberadamente hasta perder el sentido para superar sus inhibiciones, o se induce un estado de inconsciencia con el propósito específico de cometer un ilícito bajo esa coartada).</li>
+      <li><strong>Fase de Ejecución (Ausencia de Acción aparente):</strong> Al momento de exteriorizar la conducta lesiva, el sujeto se encuentra técnicamente bajo un estado de inconsciencia absoluta, hipnosis o perturbación mental profunda, donde en un análisis aislado no habría "conducta humana voluntaria".</li>
+      <li><strong>Imputación Retrotraída:</strong> El Derecho Penal traslada la responsabilidad desde el momento de la ejecución material (donde el sujeto era un autómata o inconsciente) hacia el momento previo en que el individuo actuó con libertad y voluntad (<strong>libera in causa</strong>). De este modo, se evita que el sujeto utilice su propia provocación como un escudo de impunidad.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Supuesto de Ausencia de Acción Ordinario</th>
+            <th>Actio Libera in Causa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Origen del Estado</strong></td>
+            <td>Involuntario, fortuito, externo o natural (ej. desmayo súbito, fuerza de la naturaleza).</td>
+            <td>Provocado, buscado o aceptado por la voluntad previa del propio agente.</td>
+          </tr>
+          <tr>
+            <td><strong>Voluntariedad</strong></td>
+            <td>Totalmente ausente al momento del hecho.</td>
+            <td>Presente en el origen o causa que desencadenó el estado posterior.</td>
+          </tr>
+          <tr>
+            <td><strong>Efecto Penal</strong></td>
+            <td>Inexistencia de delito por falta de acción o conducta humana relevante.</td>
+            <td>Sí hay responsabilidad penal (dolo o culpa según corresponda a la fase previa).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Esquema de Funcionamiento de la Actio Libera in Causa</div>
+      <div class="diag-flow-v">
+        <div class="diag-node" style="width:100%; max-width:520px;"><strong>1. Fase Previa (Actio Libera)</strong><br>Sujeto actúa libremente (dolosa o culposamente) provocándose un estado de inconsciencia.</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node" style="width:100%; max-width:520px;"><strong>2. Fase de Ejecución (Aparente Ausencia de Acción)</strong><br>El sujeto comete el delito sin consciencia actual.</div>
+        <div class="diag-arrow">↓</div>
+        <div class="diag-node diag-node-main"><strong>3. Consecuencia Jurídico-Penal</strong><br>Se imputa el resultado conectándolo con la acción inicial libre para evitar la impunidad.</div>
+      </div>
+    </div>
+
+    <h3 id="sub-6-2">6.2 Análisis de la responsabilidad penal y fases de imputación</h3>
+    <p><strong>¿Cómo se analiza la responsabilidad penal cuando un sujeto comete un delito bajo los efectos de la actio liberae in causa?</strong></p>
+    <p><span class="ref-page">[d. 15]</span> La institución de la <strong>actio liberae in causa</strong> (acción libre en su causa) se presenta en el estudio dogmático del delito (d. 15) como un puente jurídico indispensable para resolver aquellos supuestos en los que un sujeto realiza una conducta típica bajo un estado que, en principio, excluiría la acción o la culpabilidad —como los estados de inconscuencia absoluta o perturbaciones mentales transitorias examinados en las causales de ausencia de acción (d. 9)—, pero cuya génesis se remonta a una decisión libre y voluntaria del propio autor.</p>
+
+    <ul>
+      <li><strong>Fase Precedente:</strong> Es el momento inicial crítico. El individuo cuenta con plena capacidad de discernimiento y libertad de voluntad. En esta etapa, el agente toma la decisión de delinquir o, al menos, asume consciente y voluntariamente el riesgo de cometer un hecho punible al colocarse en un estado de incapacidad posterior (por ejemplo, el conductor que bebe alcohol en exceso sabiendo que debe manejar, o quien se autoinrroduce en un estado de inconsciencia para encontrar el valor necesario para delinquir).</li>
+      <li><strong>Fase de Ejecución:</strong> Corresponde al instante material en el que se ejecuta el delito. En este punto, paradójicamente, el sujeto se encuentra bajo un estado que normalmente excluiría la acción (por ejemplo, un trastorno mental transitorio autoinculpado) o la culpabilidad. Si se evaluara únicamente este segmento aislado, la conducta sería atípica o impune por falta de voluntariedad actual.</li>
+      <li><strong>Imputación Directa:</strong> La dogmática penal conecta normativamente ambas fases. El resultado producido en la fase de ejecución no se desconecta del autor; por el contrario, se retrotrae y se atribuye directamente al momento anterior (la fase precedente) debido a la existencia de un vínculo causal y subjetivo originario.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fase del Proceso</th>
+            <th>Estado del Sujeto</th>
+            <th>Relevancia Dogmática</th>
+            <th>Consecuencia Jurídica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fase Precedente</strong></td>
+            <td>Plena capacidad de autocontrol y libertad.</td>
+            <td>El agente decide el acto típico o asume el riesgo de cometerlo.</td>
+            <td>Núcleo de la responsabilidad penal (voluntad inicial).</td>
+          </tr>
+          <tr>
+            <td><strong>Fase de Ejecución</strong></td>
+            <td>Incapacidad de acción, consciencia o culpabilidad.</td>
+            <td>Materialización objetiva del daño al bien jurídico protegido.</td>
+            <td>Conexión por imputación directa con la fase inicial.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-caso">
+      <span class="box-label">El Fundamento Técnico y Doctrinal: El "Porqué"</span>
+      <p>La razón fundamental por la cual el Derecho Penal sanciona al autor en estos casos descansa en el <strong>principio de autorresponsabilidad</strong>. Marco teórico complementario: Desde la perspectiva de la teoría general del delito, permitir que un individuo se exima de responsabilidad alegando un estado de inimputabilidad o ausencia de acción que él mismo provocó dolosa o imprudentemente, vulneraría los fines de prevención general y especial del sistema penal, creando una laguna de impunidad intolerable. La dogmática penal justifica la punición porque el injusto penal y la culpabilidad se fundamentan en la conducta inicial libre (libera in causa); el sujeto utilizó su propio cuerpo o su propio estado de incapacidad como un instrumento para la comisión del delito.</p>
+    </div>
+
+    <h3 id="sub-6-3">6.3 Diferenciación entre delitos dolosos y culposos</h3>
+    <p><strong>¿De qué manera se diferencia la actio liberae in causa entre delitos dolosos y culposos en la dogmática penal?</strong></p>
+    <p>Para comprender de qué manera se diferencia la <strong>actio liberae in causa</strong> entre delitos dolosos y culposos, es indispensable seguir una secuencia lógica que parte de las bases de la teoría del delito expuestas en el material de estudio, específicamente al analizar cuándo existe o se excluye una conducta humana voluntaria.</p>
+
+    <ul>
+      <li><strong>Paso 1: La regla general y los supuestos de ausencia de acción.</strong> El material de estudio establece que para que exista un delito, el primer filtro es la tipicidad basada en una conducta humana, la cual debe ser necesariamente voluntaria ((d. 4) y (d. 6)). Por lo tanto, existen supuestos específicos de ausencia de acción donde la voluntad está totalmente anulada, tales como la fuerza física irresistible, los movimientos reflejos y los estados de inconsciencia absoluta (como la hipnosis o el sonambulismo) ((d. 9) y (d. 13)). Si un sujeto comete un hecho típico en un genuino estado de inconsciencia absoluta, la regla general dictaría que no hay delito por ausencia de acción.</li>
+      <li><strong>Paso 2: La excepción dogmática (Actio Libera in Causa).</strong> Ante situaciones donde el sujeto se coloca voluntaria o imprudentemente en un estado de inconsciencia para delinquir o bajo la previsión de hacerlo, surge la institución de la actio liberae in causa (acción libre en su causa), introducida en el estudio sistemático en la (d. 15). Esta institución rompe la regla general: aunque al momento de ejecutar el resultado típico el sujeto carecía de conciencia, su responsabilidad se retrotrae al momento previo (cuando aún tenía dominio de su voluntad) en el que originó dicho estado de incapacidad.</li>
+      <li><strong>Paso 3: La distinción subjetiva (Delitos Dolosos vs. Delitos Culposos).</strong> La clasificación de esta institución depende estrictamente de la actitud subjetiva que el agente tenía al momento de originar el estado de inconsciencia, dividiéndose en dos vertientes fundamentales:
+        <ul>
+          <li><strong>Actio libera dolosa:</strong> Se configura cuando el sujeto se provoca la inconsciencia con el propósito deliberado de cometer el delito (por ejemplo, se embriaga intencionalmente para reunir el valor necesario y cometer un homicidio). Aquí, tanto la causa (embriagarse) como el fin (cometer el delito) están guiados por el dolo.</li>
+          <li><strong>Actio libera culposa:</strong> Se presenta cuando el individuo genera su incapacidad de manera imprudente o negligente, y el resultado típico posterior era previsible (por ejemplo, un conductor que decide consumir alcohol en exceso sabiendo que debe manejar de regreso a casa, provocando un atropello por quedarse dormido o perder el control).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio dogmático</th>
+            <th>Actio Libera Dolosa</th>
+            <th>Actio Libera Culposa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Actitud al originar el estado</strong></td>
+            <td>Deliberada, con intención directa de delinquir.</td>
+            <td>Imprudente, negligente o descuidada.</td>
+          </tr>
+          <tr>
+            <td><strong>Previsibilidad del resultado</strong></td>
+            <td>Buscado y querido específicamente por el agente.</td>
+            <td>El resultado típico era objetivamente previsible.</td>
+          </tr>
+          <tr>
+            <td><strong>Grado de reproche (Punitivo)</strong></td>
+            <td>Sanción acorde al delito doloso cometido.</td>
+            <td>Sanción acorde al delito culposo o imprudente.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-clave">
+      <span class="box-label">Nota Doctrinal Complementaria</span>
+      <p>Desde la perspectiva de la dogmática penal moderna, el tratamiento punitivo de la actio liberae in causa no es arbitrario. La distinción entre el origen doloso o culposo determina el grado de reproche aplicable evaluando la correspondencia entre la intención original y el resultado final. Esto garantiza el respeto estricto a los <strong>principios de culpabilidad</strong> (no hay pena sin culpabilidad subjetiva) y <strong>proporcionalidad</strong> frente al injusto cometido, evitando castigar con la misma severidad a quien buscó delinquir mediante la inconscuencia que a quien solo actuó con torpeza o imprudencia.</p>
+    </div>
+
+    <div class="mod-complete no-print">
+      <label class="complete-label">
+        <input type="checkbox" class="mod-check" data-mod="mod-6"> Marcar módulo como completado
+      </label>
+    </div>
+
+    <div class="quiz-container" data-quiz="mod-6">
+      <div class="quiz-header">Autoevaluación Literal — § 6. Actio Liberae in Causa</div>
+      <div class="quiz-q" data-answer="B">
+        <div class="quiz-prompt">1. ¿En qué principio descansa la razón fundamental por la cual el Derecho Penal sanciona al autor en la actio liberae in causa?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Principio de intervención mínima.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) Principio de autorresponsabilidad.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) Principio de exterioridad.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «La razón fundamental por la cual el Derecho Penal sanciona al autor en estos casos descansa en el principio de autorresponsabilidad.»</div>
+      </div>
+      <div class="quiz-q" data-answer="A">
+        <div class="quiz-prompt">2. ¿Cómo se define la actitud al originar el estado en la actio libera culposa?</div>
+        <div class="quiz-options">
+          <button type="button" class="quiz-opt" data-opt="A">A) Imprudente, negligente o descuidada, siendo el resultado típico objetivamente previsible.</button>
+          <button type="button" class="quiz-opt" data-opt="B">B) Deliberada, con intención directa de delinquir.</button>
+          <button type="button" class="quiz-opt" data-opt="C">C) Involuntaria, fortuita, externa o natural.</button>
+        </div>
+        <div class="quiz-just"><strong>Justificación Literal:</strong> «Actio Libera Culposa | Actitud al originar el estado: Imprudente, negligente o descuidada. | Previsibilidad del resultado: El resultado típico era objetivamente previsible.»</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  // Safe localStorage helpers
+  function lsGet(k, def) {
+    try { return localStorage.getItem(k) ?? def; } catch (e) { return def; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  // Dark Mode
+  const btnTheme = document.getElementById('btnTheme');
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark-mode', dark);
+    btnTheme.textContent = dark ? '☀️' : '🌙';
+  }
+  const savedTheme = lsGet('curso_dark_mode', '0') === '1';
+  applyTheme(savedTheme);
+  btnTheme.addEventListener('click', function() {
+    const next = !document.body.classList.contains('dark-mode');
+    applyTheme(next);
+    lsSet('curso_dark_mode', next ? '1' : '0');
+  });
+
+  // Print
+  document.getElementById('btnPrint').addEventListener('click', function() {
+    window.print();
+  });
+
+  // Drawer
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('drawerOverlay');
+  function openDrawer() {
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+  }
+  document.getElementById('btnOpenDrawer').addEventListener('click', openDrawer);
+  document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', closeDrawer);
+  });
+
+  // Instant search in index
+  const searchInput = document.getElementById('indexSearch');
+  const modItems = drawer.querySelectorAll('.drawer-mod');
+  searchInput.addEventListener('input', function() {
+    const q = searchInput.value.trim().toLowerCase();
+    modItems.forEach(function(mod) {
+      const modText = mod.querySelector(':scope > a').textContent.toLowerCase();
+      const subs = mod.querySelectorAll('.drawer-sub li');
+      let anySub = false;
+      subs.forEach(function(li) {
+        const match = !q || li.textContent.toLowerCase().includes(q) || modText.includes(q);
+        li.style.display = match ? '' : 'none';
+        if (match) anySub = true;
+      });
+      mod.style.display = (!q || modText.includes(q) || anySub) ? '' : 'none';
+    });
+  });
+
+  // Scroll Progress Bar
+  const progressFill = document.getElementById('progressFill');
+  function updateProgress() {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+    progressFill.style.width = pct.toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Module completion checkboxes
+  document.querySelectorAll('.mod-check').forEach(function(cb) {
+    const id = cb.getAttribute('data-mod');
+    const key = 'curso_done_' + id;
+    const label = cb.closest('.complete-label');
+    if (lsGet(key, '0') === '1') {
+      cb.checked = true;
+      label.classList.add('checked');
+    }
+    cb.addEventListener('change', function() {
+      label.classList.toggle('checked', cb.checked);
+      lsSet(key, cb.checked ? '1' : '0');
+    });
+  });
+
+  // Interactive Mini-Quiz
+  document.querySelectorAll('.quiz-q').forEach(function(q) {
+    const correct = q.getAttribute('data-answer');
+    const opts = q.querySelectorAll('.quiz-opt');
+    const just = q.querySelector('.quiz-just');
+    opts.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const chosen = btn.getAttribute('data-opt');
+        opts.forEach(function(b) {
+          b.disabled = true;
+          if (b.getAttribute('data-opt') === correct) {
+            b.classList.add('correct');
+          } else if (b === btn && chosen !== correct) {
+            b.classList.add('wrong');
+          }
+        });
+        just.classList.add('show');
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
